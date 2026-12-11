@@ -1087,13 +1087,14 @@ h1,h2,h3{overflow-wrap:break-word}
     <div class="sec-head">
       <div class="kicker">Tu avance, visualizado</div>
       <h2 class="sec" id="ruta-title">La <em>ruta</em> del investigador</h2>
-      <p class="sec-sub">Tu maestría como una investigación: el detective sigue un rastro de huellas y en cada parada encuentra <b style="color:#fff">una pista ligada a la materia</b> — marcadores en la escena del hecho, vainas servidas, documentos y expedientes, muestras de laboratorio, entrevistas a testigos, radiografías o huellas dactilares. Avanza solo a medida que pasan las fechas del cronograma. Pasá el cursor (o tocá) una pista para ver <b style="color:#fff">qué materia es y cuándo empieza a cursarse</b>.</p>
+      <p class="sec-sub">Tu maestría como una investigación: el detective sigue un rastro de huellas y en cada parada encuentra <b style="color:#fff">una pista ligada a la materia</b> — marcadores en la escena del hecho, vainas servidas, documentos y expedientes, muestras de laboratorio, entrevistas a testigos, radiografías o huellas dactilares. Avanza solo a medida que pasan las fechas del cronograma. Pasá el cursor (o tocá) una pista para ver <b style="color:#fff">qué materia es y cuándo empieza a cursarse</b>. En las pistas ya resueltas podés <b style="color:#fff">interrogar la materia</b> con un juego de preguntas de repaso.</p>
     </div>
     <div class="ruta-toggle-row">
       <button type="button" class="dbtn" id="rutaToggle" aria-pressed="false">Ver como lista</button>
     </div>
     <div id="rutaMapa" class="ruta-mapa"></div>
     <div id="rutaLista" class="ruta-lista" hidden></div>
+    <div id="rutaRepaso"></div>
   </section>
 </div>
 
@@ -2563,6 +2564,12 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       } else html+='<p class="no-mat">Carpeta creada — los materiales se irán cargando durante la cursada.</p>';
       html+='<a class="folder-link" href="'+esc(mi.folder)+'" target="_blank" rel="noopener">'+ICON.folder+' Abrir carpeta completa en Drive</a>';
     }
+    // juego de repaso (materias cursadas con banco de preguntas)
+    const QZ=window.MCF_QUIZ_UI;
+    if(QZ && QZ.has(s.title)){
+      const sc=QZ.score(s.title);
+      html+='<button type="button" class="m-quiz" id="mQuiz"><span class="qi" aria-hidden="true">🕵️</span><span><strong>Repasar contenidos · sala de interrogatorio</strong><small>'+(sc?'Tu mejor puntaje: '+sc.best+'/'+sc.total+' · volvé a intentarlo':'Juego de preguntas basado en las guías de Drive')+'</small></span></button>';
+    }
     // GPT link si existe
     const gptData = GPT_LINKS[s.title];
     if(gptData){
@@ -2580,6 +2587,8 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       btn.addEventListener('click',()=>{ openModal(ESP_BY_TITLE[decodeURIComponent(btn.dataset.t)],'esp'); const md=document.getElementById('modal'); if(md){ md.scrollTop=0; const mb=md.querySelector('.modal'); if(mb) mb.scrollTop=0; } });
     });
 
+    const mq=document.getElementById('mQuiz');
+    if(mq) mq.addEventListener('click',()=>{ const t=s.title; close(); setTimeout(()=>{ if(window.MCF_QUIZ_UI) window.MCF_QUIZ_UI.open(t); }, 30); });
     bg.classList.add('open'); document.body.style.overflow='hidden';
     requestAnimationFrame(()=>{ const c=document.getElementById('modalClose'); if(c) c.focus(); });
   }
@@ -2868,6 +2877,1879 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
 })();
 
 </script>
+<script>/* quiz-data.js */
+// Banco de preguntas de repaso · generado a partir de las guías de estudio cargadas en Drive (11/12/2026)
+// Estructura: { "Materia": { src, url, qs:[{ q, o:[...], a:índiceCorrecto, e:explicación }] } }
+window.MCF_QUIZ = {
+"Introducción a las Ciencias Forenses": {
+"src": "Guía de Estudio Fases I y II · MF1601",
+"url": "https://docs.google.com/document/d/1V7kIOBzD16Gz-VTUQrCxq3MX01VjRb_5B382XV2A4PY/edit",
+"qs": [
+{
+"q": "¿Qué principio formuló Edmond Locard al fundar en Lyon (1910) el primer laboratorio de criminalística policial?",
+"o": [
+"Todo contacto deja un rastro",
+"La confesión es la reina de las pruebas",
+"Toda hipótesis científica debe poder refutarse",
+"La identidad se establece por medidas corporales"
+],
+"a": 0,
+"e": "El Principio de Intercambio de Locard —“todo contacto deja un rastro”— es la base epistemológica de la criminalística moderna."
+},
+{
+"q": "¿Qué caso es reconocido como la primera condena judicial de la historia basada en huellas dactilares?",
+"o": [
+"Colin Pitchfork (Reino Unido, 1988)",
+"Marie Lafarge (Francia, 1840)",
+"Francisca Rojas (Necochea, 1892)",
+"Kirk Bloodsworth (EE. UU., 1993)"
+],
+"a": 2,
+"e": "Con el sistema dactiloscópico de Juan Vucetich (1891), el caso Francisca Rojas (1892) fue la primera condena por huellas. Pitchfork fue la primera condena por ADN y Bloodsworth la primera exoneración por ADN."
+},
+{
+"q": "¿Qué norma dio nacimiento formal e institucional al Cuerpo Médico Forense (CMF) en 1896?",
+"o": [
+"Ley 24.053",
+"Ley 3356",
+"Acordada CSJN 47/09",
+"Ley 26.791"
+],
+"a": 1,
+"e": "La Ley 3356 (3/7/1896) crea formalmente el CMF. La Ley 24.053 (1992) amplió sus peritos y la Acordada 47/09 lo definió como órgano de máxima jerarquía pericial."
+},
+{
+"q": "Según el Informe NAS (2009), ¿qué disciplina forense demostró producir identificaciones consistentes cuantificando sus tasas de error?",
+"o": [
+"Análisis de huellas dactilares",
+"Análisis de marcas de mordida",
+"Análisis de ADN nuclear",
+"Análisis de escritura manuscrita"
+],
+"a": 2,
+"e": "Con la sola excepción del ADN nuclear, ninguna disciplina había demostrado identificaciones consistentes con tasas de error cuantificadas y control del juicio subjetivo."
+},
+{
+"q": "En el estándar Daubert (1993), ¿qué rol asume el juez frente a la evidencia científica?",
+"o": [
+"Perito de oficio",
+"Guardián (gatekeeper) que evalúa la validez del método antes de admitirlo",
+"Árbitro que solo verifica la aceptación general (estándar Frye)",
+"Simple receptor del dictamen sin valoración previa"
+],
+"a": 1,
+"e": "Daubert convierte al juez en guardián de la evidencia científica. La aceptación general (Frye, 1923) pasó a ser solo uno de sus cinco criterios."
+},
+{
+"q": "¿Qué distingue a la interdisciplina forense de la multidisciplina?",
+"o": [
+"En la interdisciplina cada disciplina trabaja en paralelo, sin articularse",
+"En la interdisciplina los saberes se articulan, complementan e integran",
+"La interdisciplina solo incluye disciplinas médicas",
+"No hay diferencia: son sinónimos"
+],
+"a": 1,
+"e": "En la multidisciplina cada saber opera en paralelo; en la interdisciplina los hallazgos se integran (p. ej., el antropólogo alimenta el análisis del médico legista)."
+},
+{
+"q": "El criterio Daubert de “tasa de error conocida” equivale, en medicina, a…",
+"o": [
+"La prevalencia de una enfermedad",
+"La sensibilidad y especificidad de una prueba diagnóstica",
+"El número de pacientes atendidos",
+"El consentimiento informado"
+],
+"a": 1,
+"e": "Como con un test diagnóstico, no basta que el método “funcione”: hay que saber con qué frecuencia falla y en qué condiciones."
+}
+]
+},
+"Introducción al Derecho. Derecho Constitucional. Derechos Humanos": {
+"src": "Guía de Estudio Integrada · MF1602",
+"url": "https://drive.google.com/file/d/1FEwgCs673yRETteGa6harhmGAe59BSP9/view",
+"qs": [
+{
+"q": "Para Hans Kelsen, ¿qué es el derecho subjetivo?",
+"o": [
+"Una exigencia moral positivizada",
+"Un atributo natural de la persona anterior al Estado",
+"El reflejo de una obligación jurídica o un poder otorgado por el ordenamiento",
+"La ciencia que estudia el fenómeno jurídico"
+],
+"a": 2,
+"e": "Para Kelsen no hay derechos “naturales”: el derecho subjetivo existe solo si una norma positiva lo reconoce. La idea de exigencia moral positivizada es de Nino."
+},
+{
+"q": "Según Nino, ¿cómo se llama la ausencia de una norma aplicable a un caso que exige respuesta jurídica?",
+"o": [
+"Antinomia",
+"Laguna del derecho",
+"Grundnorm",
+"Eficacia"
+],
+"a": 1,
+"e": "La laguna es la ausencia de solución normativa; la antinomia es la contradicción entre dos normas. Un sistema ideal reúne unidad, coherencia y plenitud."
+},
+{
+"q": "¿Desde qué fallo se ejerce de oficio el control de convencionalidad en Argentina?",
+"o": [
+"“Siri” (1957)",
+"“Halabi” (2009)",
+"“Mazzeo” (2007)",
+"“Mill de Pereyra” (2001)"
+],
+"a": 2,
+"e": "“Mazzeo” (2007) recepta la doctrina de la Corte IDH (“Almonacid Arellano”, 2006). “Mill de Pereyra” se refiere al control de constitucionalidad de oficio."
+},
+{
+"q": "¿Cuál es el plazo de caducidad de la acción de amparo según la Ley 16.986?",
+"o": [
+"30 días corridos",
+"15 días hábiles",
+"5 días hábiles",
+"No tiene plazo"
+],
+"a": 1,
+"e": "La Ley 16.986 fija 15 días hábiles desde que el acto lesivo se ejecutó o debió producirse. El amparo nació por vía pretoriana en “Siri” (1957)."
+},
+{
+"q": "En el Código Civil y Comercial, ¿qué artículo define la capacidad de ejercicio?",
+"o": [
+"Art. 22",
+"Art. 23",
+"Art. 26",
+"Art. 59"
+],
+"a": 1,
+"e": "El art. 22 define la capacidad de derecho (titularidad) y el art. 23 la capacidad de ejercicio. Los arts. 26 y 59 regulan el consentimiento informado."
+},
+{
+"q": "¿Qué mecanismos frente a un dictamen pericial ya producido se trabajaron en MF1602?",
+"o": [
+"Excusación y recusación",
+"Pedido de explicaciones, impugnación y aclaratoria de oficio",
+"Apelación y casación",
+"Nulidad absoluta del proceso"
+],
+"a": 1,
+"e": "El eje fueron las objeciones al dictamen: pedido de explicaciones, impugnación y aclaratoria de oficio. Todo traslado al perito debe contestarse."
+},
+{
+"q": "¿Qué estableció la CSJN en “Halabi” (2009)?",
+"o": [
+"El origen pretoriano del amparo",
+"Tres categorías de derechos según el tipo de afectación, incluidas las acciones de clase",
+"La inconstitucionalidad de penalizar la tenencia para consumo",
+"El control de convencionalidad de oficio"
+],
+"a": 1,
+"e": "“Halabi” distingue derechos individuales, de incidencia colectiva sobre bienes indivisibles y sobre derechos individuales homogéneos (acciones de clase)."
+}
+]
+},
+"Criminalística": {
+"src": "Guía de Estudio · Criminalística (Dr. Raúl O. Torre)",
+"url": "https://drive.google.com/file/d/1slfRyBuAkx0PE7YCivkL9vOKQUP-8ony/view",
+"qs": [
+{
+"q": "Si en la escena se usó un arma impropia (p. ej., un cuchillo de cocina del lugar), ¿qué sugiere sobre la conducta del autor?",
+"o": [
+"Conducta preordenada y planificada",
+"Conducta precipitada e improvisada",
+"Necesariamente un trastorno mental",
+"Participación de un tercero"
+],
+"a": 1,
+"e": "El arma propia transportada al lugar indica preordenación; el arma impropia de oportunidad indica conducta precipitada, compatible con la crisis de la espiral de violencia."
+},
+{
+"q": "En el Código Penal argentino, ¿qué inciso del art. 80 tipifica el femicidio?",
+"o": [
+"Inc. 1°",
+"Inc. 11°",
+"Inc. 12°",
+"Inc. 4°"
+],
+"a": 1,
+"e": "La Ley 26.791 (2012) incorporó el inc. 11° (femicidio) y el inc. 12° (femicidio vinculado), ambos con reclusión o prisión perpetua."
+},
+{
+"q": "¿Qué define al spree killer según la clasificación del FBI?",
+"o": [
+"Múltiples muertes en un único hecho ininterrumpido",
+"Homicidios separados por períodos de enfriamiento",
+"Muertes en acciones diferentes dentro de un continuo, sin período de enfriamiento",
+"Un único homicidio con múltiples armas"
+],
+"a": 2,
+"e": "El mass killer actúa en un único hecho; el serial killer tiene períodos de latencia (“cooling off”); el spree killer encadena acciones sin enfriamiento."
+},
+{
+"q": "¿Qué describe el “signo de la escalera” (Torre y Silva)?",
+"o": [
+"Un patrón hemático por goteo",
+"La escalada ascendente e irreversible de la violencia de género",
+"El orden de levantamiento de evidencias",
+"Un tipo de lesión defensiva"
+],
+"a": 1,
+"e": "Una vez que la agresión sube de nivel no desciende: de la ofensa gestual a la violencia verbal, física y, finalmente, el femicidio."
+},
+{
+"q": "Según la Unidad de Ciencias de la Conducta del FBI, la concentración de lesiones en el rostro de la víctima indica…",
+"o": [
+"Violencia instrumental entre desconocidos",
+"Despersonalización: violencia expresiva y vínculo previo con el agresor",
+"Un accidente",
+"Un robo"
+],
+"a": 1,
+"e": "Es violencia expresiva con alta carga emocional: el crimen debe buscarse en la vida afectiva de la víctima."
+},
+{
+"q": "¿En qué consiste la “anestesia previa de Brouardel”?",
+"o": [
+"Sedar a la víctima con fármacos antes del hecho",
+"Dejar a la víctima indefensa con un mecanismo lesivo y causar la muerte con otro distinto",
+"Un método de autopsia",
+"Un signo de muerte reciente"
+],
+"a": 1,
+"e": "En el multifemicidio de La Plata: arma blanca (mecanismo I) y fractura craneana con masa (mecanismo II) para asegurar la muerte."
+},
+{
+"q": "En la folie à deux de las hermanas Vázquez (Buenos Aires, 2000), ¿cuál fue la resolución judicial?",
+"o": [
+"Ambas condenadas a perpetua",
+"Solo la inducida fue condenada",
+"Ambas declaradas inimputables (art. 34 CP)",
+"El caso llegó a juicio por jurados"
+],
+"a": 2,
+"e": "Silvina (inductora, esquizofrenia paranoide) fue internada hasta 2003; Gabriela (inducida) fue sobreseída en 2000. No hubo juicio oral."
+}
+]
+},
+"Derecho Penal y Procesal Penal": {
+"src": "Clase: autonomía progresiva, aborto y lesiones dolosas",
+"url": "https://drive.google.com/file/d/1LSAyp_fsi3HejY-gvkyTrSwznO45I-a4/view",
+"qs": [
+{
+"q": "Según el art. 26 del CCyCN, ¿desde qué edad el adolescente es considerado adulto para las decisiones sobre el cuidado de su propio cuerpo?",
+"o": [
+"13 años",
+"14 años",
+"16 años",
+"18 años"
+],
+"a": 2,
+"e": "A partir de los 16 años puede consentir por sí mismo, por ejemplo, una IVE (Ley 27.610), sin intervención de sus progenitores."
+},
+{
+"q": "¿Qué ley regula la interrupción voluntaria del embarazo y exige consentimiento informado por escrito?",
+"o": [
+"Ley 26.061",
+"Ley 27.610",
+"Ley 26.529",
+"Ley 27.499"
+],
+"a": 1,
+"e": "El art. 7 de la Ley 27.610 exige consentimiento informado escrito, conforme a la Ley 26.529 (derechos del paciente)."
+},
+{
+"q": "¿Cómo se estructura el aborto preterintencional (art. 87 CP)?",
+"o": [
+"Dolo directo de provocar la muerte del feto",
+"Violencia dolosa sobre la gestante con aborto como resultado imprudente",
+"Aborto consentido por la gestante",
+"Aborto por caso fortuito sin violencia"
+],
+"a": 1,
+"e": "El autor conoce el embarazo y actúa con dolo de lesionar, pero el aborto le es imputable a título de imprudencia. Si busca matar al feto, se aplica el art. 85."
+},
+{
+"q": "Tras la reforma, ¿qué pena prevé el art. 88 CP para la gestante que causa su aborto fuera de los supuestos permitidos?",
+"o": [
+"1 a 4 años de prisión",
+"3 meses a 1 año",
+"6 meses a 2 años",
+"Ninguna"
+],
+"a": 1,
+"e": "Antes eran 1 a 4 años; hoy es de 3 meses a 1 año, por decisión de política criminal."
+},
+{
+"q": "¿Cuál es el bien jurídico protegido en el delito de lesiones?",
+"o": [
+"La propiedad",
+"La integridad física entendida como salud anatómica, funcional y psíquica",
+"El honor",
+"La libertad ambulatoria"
+],
+"a": 1,
+"e": "Incluye el daño en el cuerpo (anatómico) y el daño en la salud (funcional, físico o psíquico), en línea con la definición de salud de la OMS."
+},
+{
+"q": "Una intoxicación que causa vómitos y mareos durante días, sin lesión visible, configura…",
+"o": [
+"Daño en el cuerpo",
+"Daño en la salud",
+"Ningún delito",
+"Una contravención sin daño"
+],
+"a": 1,
+"e": "Hay daño en la salud porque se altera el normal funcionamiento del organismo, aunque no exista modificación anatómica."
+},
+{
+"q": "¿Cómo se define el estupro en la clase?",
+"o": [
+"Abuso con violencia física",
+"Aprovechamiento de la inmadurez sexual de la víctima respecto del consentimiento",
+"Grooming por medios digitales",
+"Exhibicionismo"
+],
+"a": 1,
+"e": "Se configura entre los 13 y los 16 años y exige debida diligencia reforzada con perspectiva de género."
+}
+]
+},
+"Ética, Bioética Forense": {
+"src": "Guía académica · Ética, Bioética Forense · Clase 1",
+"url": "https://drive.google.com/file/d/14vgo0kFePRKVpUllsE_YL1HuM8RUGfAh/view",
+"qs": [
+{
+"q": "¿De qué juicio emana el Código de Núremberg?",
+"o": [
+"El juicio de 1946 a los jerarcas nazis",
+"El juicio de 1947 a médicos, odontólogos y genetistas",
+"El juicio de Eichmann (1961)",
+"Los juicios de Tokio"
+],
+"a": 1,
+"e": "En 1946 se juzgó a los jerarcas; en 1947, a los profesionales que participaron de experimentos en los campos. De allí surge el Código de Núremberg: “todos somos hijos de Núremberg”."
+},
+{
+"q": "¿En qué consiste el primer movimiento de la ética contemporánea?",
+"o": [
+"De la singularidad en situación a la norma",
+"De la intuición moral al estado del arte deontológico",
+"De la ley penal a la moral",
+"Del deber ser al ser"
+],
+"a": 1,
+"e": "El primer movimiento va de la intuición moral espontánea al conocimiento ya codificado (códigos, convenciones, jurisprudencia)."
+},
+{
+"q": "¿Qué designa el segundo movimiento de la ética?",
+"o": [
+"La aplicación mecánica de los códigos",
+"La singularidad en situación que excede los universos normativos y obliga a ampliarlos",
+"La sanción disciplinaria",
+"El secreto profesional"
+],
+"a": 1,
+"e": "La singularidad de la práctica interpela lo ya consagrado: es la dialéctica de lo particular y lo universal-singular."
+},
+{
+"q": "¿Cuál es la etimología de “deontología”?",
+"o": [
+"Del latín deus, dios",
+"Del griego to deon, el deber",
+"Del griego ethos, costumbre",
+"Del latín forensis, foro"
+],
+"a": 1,
+"e": "Deontología es el tratado de los deberes: el deber ser de la práctica profesional."
+},
+{
+"q": "¿Quién fue Douglas Kelly?",
+"o": [
+"El fiscal principal de Núremberg",
+"El psiquiatra forense que evaluó a los jerarcas nazis antes del juicio de 1946",
+"Un médico procesado en 1947",
+"El creador del test de Rorschach"
+],
+"a": 1,
+"e": "Kelly evaluó si los jerarcas estaban en condiciones mentales de ser juzgados. Su historia ilustra “lo que no se debe hacer” en peritajes complejos."
+},
+{
+"q": "¿Qué propone el método de la bioética narrativa trabajado en clase?",
+"o": [
+"Reemplazar los códigos por la opinión del perito",
+"Usar ficciones (cine) como material clínico-forense para detectar puntos ciegos de la intervención",
+"Narrar el caso a los medios",
+"Evitar todo material de ficción"
+],
+"a": 1,
+"e": "A partir de cómo el realizador ficcionaliza una historia, se lee lo proyectado como ficción clínico-forense que revela puntos ciegos."
+}
+]
+},
+"Laboratorios Forenses. Bioseguridad e Higiene": {
+"src": "Guía Académica · Laboratorios Forenses (Clases 1–2)",
+"url": "https://drive.google.com/file/d/1ef7xhMjqz7cRAktBeDzyLo3iu8ICAz5H/view",
+"qs": [
+{
+"q": "¿Qué etapa del proceso de laboratorio es la más susceptible de error, tanto en lo clínico como en lo forense?",
+"o": [
+"Analítica",
+"Preanalítica",
+"Postanalítica",
+"Calibración de equipos"
+],
+"a": 1,
+"e": "La preanalítica (solicitud, toma, identificación, transporte y conservación) concentra la mayoría de los errores; en lo forense, además, la muestra no puede repetirse."
+},
+{
+"q": "En el laboratorio forense, el equivalente de la trazabilidad del laboratorio clínico es…",
+"o": [
+"La acreditación",
+"La calibración metrológica",
+"La validación analítica",
+"La cadena de custodia"
+],
+"a": 3,
+"e": "Las docentes equipararon trazabilidad y cadena de custodia: el recorrido documentado de la muestra."
+},
+{
+"q": "¿Qué muestra corresponde para medir carboxihemoglobina (COHb) en el cadáver?",
+"o": [
+"Suero en tubo seco",
+"Plasma con EDTA",
+"Humor vítreo sin anticoagulante",
+"Sangre arterial entera en tubo heparinizado"
+],
+"a": 3,
+"e": "La COHb se mide en sangre entera con heparina. El humor vítreo se usa para electrolitos."
+},
+{
+"q": "¿Qué valor de corte de COHb adopta la Morgue Judicial para diagnosticar muerte por intoxicación con CO?",
+"o": [
+"≥ 5 %",
+"≥ 9 %",
+"≥ 25 %",
+"≥ 50 %"
+],
+"a": 2,
+"e": "El corte institucional es ≥ 25 % (Azcurra et al., 2024). Del 5 al 9 % corresponde a fumadores. Con comorbilidad cardiorrespiratoria, valores menores pueden contribuir a la muerte."
+},
+{
+"q": "Una reacción de Adler positiva sobre una mancha permite concluir que…",
+"o": [
+"Hay sangre humana",
+"Presuntamente hay sangre: debe confirmarse",
+"Hay semen",
+"La mancha es animal"
+],
+"a": 1,
+"e": "Adler es presuntiva (detecta actividad oxidante). La inmunocromatografía confirma hemoglobina humana."
+},
+{
+"q": "¿Cuál es el gold standard para afirmar la presencia de semen?",
+"o": [
+"PSA positivo",
+"Al menos un espermatozoide entero al microscopio",
+"Fluorescencia con luz forense",
+"Fosfatasa ácida elevada"
+],
+"a": 1,
+"e": "El PSA confirma plasma seminal, incluso en personas vasectomizadas. La luz forense solo orienta."
+},
+{
+"q": "¿Por qué aumenta el potasio en el humor vítreo después de la muerte?",
+"o": [
+"Por hemoconcentración",
+"Por producción bacteriana",
+"Por la salida de potasio intracelular al perderse la integridad de las membranas",
+"Por evaporación del vítreo"
+],
+"a": 2,
+"e": "Permite estimar un intervalo post mortem (nunca una hora exacta), que debe integrarse con temperatura, rigidez y livideces."
+}
+]
+},
+"Introducción a la Medicina Legal": {
+"src": "Guía académica · Unidad 1 (Ley 17.132 y responsabilidad profesional)",
+"url": "https://drive.google.com/file/d/1DkEh9B4JZSW6JCUBdoeQXy9sELJJdBdR/view",
+"qs": [
+{
+"q": "Según el art. 2 de la Ley 17.132, ¿qué actividad integra el ejercicio de la medicina?",
+"o": [
+"Solo el diagnóstico y el tratamiento",
+"Las pericias que practiquen los profesionales",
+"La venta de medicamentos en el consultorio",
+"Solo la actividad asistencial en establecimientos habilitados"
+],
+"a": 1,
+"e": "El art. 2 incluye el asesoramiento y las pericias: el docente lo destacó como dato a retener."
+},
+{
+"q": "¿Qué vía NO prevé el art. 21 de la Ley 17.132 para anunciarse como especialista?",
+"o": [
+"Residencia completa de al menos tres años",
+"Título de especialista universitario",
+"Una diplomatura universitaria de seis meses",
+"Profesor universitario por concurso"
+],
+"a": 2,
+"e": "Una diplomatura es un curso: no figura entre las vías del art. 21."
+},
+{
+"q": "El médico que presta su sello a un estudiante para que atienda pacientes incurre en…",
+"o": [
+"Charlatanismo",
+"Usurpación de títulos",
+"Cesión de diploma (préstamo de nombre)",
+"Omisión de auxilio"
+],
+"a": 2,
+"e": "Prestar el nombre o el título a quien no está habilitado configura la cesión de diploma (art. 208 CP)."
+},
+{
+"q": "Un médico con título promete curar el acné “en tres meses” con un preparado secreto. Esto es…",
+"o": [
+"Curanderismo",
+"Charlatanismo",
+"Cesión de diploma",
+"Libertad de expresión"
+],
+"a": 1,
+"e": "El charlatanismo consiste en anunciar o prometer curas en plazo fijo o por medios secretos o infalibles, aun teniendo título."
+},
+{
+"q": "La imprudencia, como forma de culpa, consiste en…",
+"o": [
+"Hacer menos de lo debido",
+"Hacer más de lo debido, con temeridad",
+"Carecer de conocimientos técnicos",
+"Actuar con intención"
+],
+"a": 1,
+"e": "Hacer menos de lo debido es negligencia; carecer de conocimientos es impericia."
+},
+{
+"q": "Como regla general, la obligación del médico frente al paciente es…",
+"o": [
+"De resultado",
+"De medios",
+"De garantía",
+"Objetiva"
+],
+"a": 1,
+"e": "El médico se obliga a emplear diligentemente los recursos adecuados, sin garantizar la curación (art. 1768 CCyC)."
+},
+{
+"q": "¿Quién decide, en definitiva, la responsabilidad del médico en un proceso judicial?",
+"o": [
+"El perito oficial, con dictamen vinculante",
+"La junta médica",
+"El juez, que valora la pericia conforme a la sana crítica",
+"El colegio médico"
+],
+"a": 2,
+"e": "El dictamen pericial no es vinculante: lo valora el juez."
+}
+]
+},
+"Introducción a la Tanatología General": {
+"src": "Guía · Introducción a la Tanatología General · Clase 1",
+"url": "https://drive.google.com/file/d/1IHwpS4rioUG_UCl3TyY9AgBgaNXu6FWU/view",
+"qs": [
+{
+"q": "Según el art. 36 de la Ley 27.447, el fallecimiento puede certificarse tras confirmar el…",
+"o": [
+"Paro cardíaco presenciado por dos médicos",
+"Cese irreversible de las funciones circulatorias o encefálicas",
+"Cese de la respiración espontánea durante 6 h",
+"EEG plano en todos los casos"
+],
+"a": 1,
+"e": "Es el texto literal del art. 36: cese irreversible de las funciones circulatorias o encefálicas, reconocido por examen clínico tras una observación apropiada."
+},
+{
+"q": "¿Cuál es la secuencia correcta de la praxis médico-legal ante la muerte?",
+"o": [
+"Certificar, comprobar, probar, constatar",
+"Comprobar, constatar, certificar, probar",
+"Constatar, certificar, comprobar, probar",
+"Probar, comprobar, constatar, certificar"
+],
+"a": 1,
+"e": "Primero los estándares médicos (comprobar), luego tener por cierto el hecho (constatar), el acto biomédico (certificar) y el registral (probar)."
+},
+{
+"q": "¿Qué artículo del Código Civil y Comercial regula la conmoriencia?",
+"o": [
+"Art. 25",
+"Art. 61",
+"Art. 93",
+"Art. 95"
+],
+"a": 3,
+"e": "El art. 95. El art. 25 define a la persona menor de edad."
+},
+{
+"q": "¿Con qué se prueba la muerte de una persona fallecida en la República (art. 96 CCyC)?",
+"o": [
+"Con las partidas del Registro Civil",
+"Con el informe de autopsia",
+"Con dos testigos",
+"Con el certificado médico de defunción"
+],
+"a": 0,
+"e": "El certificado certifica; la prueba la da la partida del Registro Civil."
+},
+{
+"q": "En el lenguaje judicial, el lapso entre la irrupción de la causa y el deceso se denomina…",
+"o": [
+"Conmoriencia",
+"Data de la muerte",
+"Intervalo post mortem",
+"Tiempo de sobrevida"
+],
+"a": 3,
+"e": "Jueces y fiscales hablan de tiempo de sobrevida; los médicos legistas, de período agónico."
+},
+{
+"q": "¿Qué NO es un requisito de la autopsia médico-legal enunciado en clase?",
+"o": [
+"Ilustrada",
+"Sistemática",
+"Completa",
+"Focalizada en la región lesionada"
+],
+"a": 3,
+"e": "La autopsia debe ser completa, metódica, sistemática, ilustrada y con bioseguridad. Focalizarla es justamente lo que se critica."
+},
+{
+"q": "En medicina forense, la “muerte de Filemón y Baucis” designa…",
+"o": [
+"Homicidio seguido de suicidio",
+"Muerte simultánea en un desastre común",
+"La muerte de una persona como reacción a la muerte de otra con la que convivía",
+"Un doble suicidio pactado"
+],
+"a": 2,
+"e": "Suele tratarse de muertes sucesivas, no de conmoriencia en sentido estricto (Lardi y cols., 2014)."
+}
+]
+},
+"Taller de Tesis": {
+"src": "Resumen de estudio · Taller de Tesis · Clase 2",
+"url": "https://drive.google.com/file/d/1385j-OhlSXYpGpMJlAqb-3JFbjjJ6mYE/view",
+"qs": [
+{
+"q": "¿En qué momento aparecen las hipótesis en el enfoque cuantitativo?",
+"o": [
+"Surgen durante el análisis de los datos",
+"Se establecen previamente y son rígidas",
+"No existen hipótesis en ese enfoque",
+"Solo al redactar las conclusiones"
+],
+"a": 1,
+"e": "En el cuantitativo se fijan antes de recolectar los datos. En el cualitativo pueden surgir antes y durante la recolección y el análisis."
+},
+{
+"q": "¿Qué diferencia a una variable ordinal de una escalar?",
+"o": [
+"La ordinal mide la distancia exacta entre valores",
+"La ordinal establece un orden sin conocer la distancia; la escalar conoce la distancia exacta",
+"Son equivalentes",
+"La escalar no admite números"
+],
+"a": 1,
+"e": "Ordinal: nivel educativo. Escalar: altura o edad. Si se agrupa la edad en rangos, pasa a funcionar como ordinal."
+},
+{
+"q": "¿Cuáles son los tres criterios de Kerlinger y Lee para un problema de investigación?",
+"o": [
+"Originalidad, costo y plazo",
+"Relación entre al menos dos variables, pregunta clara sin ambigüedad y posibilidad de demostración empírica",
+"Título, resumen y objetivos",
+"Muestra, instrumento y análisis"
+],
+"a": 1,
+"e": "Son los tres criterios presentados en clase para formular el problema."
+},
+{
+"q": "¿Por qué la pregunta de investigación debe fechar y situar el estudio?",
+"o": [
+"Por exigencia formal de la Facultad",
+"Porque los constructos son abstracciones que cambian con el tiempo y el espacio",
+"Para facilitar la búsqueda bibliográfica",
+"No es necesario"
+],
+"a": 1,
+"e": "El constructo es modificable en el tiempo y el espacio: la fecha y el lugar delimitan el sentido de lo que se estudia."
+},
+{
+"q": "¿Cómo deben redactarse los objetivos específicos?",
+"o": [
+"Como preguntas",
+"En infinitivo, desgranando el objetivo general",
+"En tiempo pasado",
+"Como hipótesis"
+],
+"a": 1,
+"e": "Por ejemplo: “Caracterizar…”, “Describir…”, “Comparar…”."
+},
+{
+"q": "¿Qué es la triangulación de fuentes en la investigación cualitativa?",
+"o": [
+"Usar tres muestras idénticas",
+"Contrastar distintas fuentes o perspectivas sobre el mismo fenómeno para fortalecer la credibilidad",
+"Repetir la encuesta tres veces",
+"Promediar tres resultados"
+],
+"a": 1,
+"e": "Fortalece la investigación cualitativa al cruzar fuentes independientes sobre el mismo objeto."
+}
+]
+},
+"Técnicas de Evaluación Psicológicas en el Campo Forense": {
+"src": "Guía de estudio · Unidad 1",
+"url": "https://drive.google.com/file/d/1TE2fRDg1Fhw6ZVeIjK-DHbJjKJTJK5iU/view",
+"qs": [
+{
+"q": "Según el material de clase, la evaluación psicológica es…",
+"o": [
+"La administración estandarizada de pruebas psicométricas",
+"Un proceso integral y especializado de toma de decisiones que trasciende la administración de pruebas",
+"Una entrevista libre",
+"Un procedimiento exclusivamente cuantitativo"
+],
+"a": 1,
+"e": "Los tests son solo una parte: la evaluación es un proceso integral de toma de decisiones."
+},
+{
+"q": "El perito de oficio es…",
+"o": [
+"Un empleado del Poder Judicial",
+"Un profesional elegido por una de las partes",
+"Un asesor del juez que no interviene",
+"Un profesional independiente, inscripto en listas anuales y desinsaculado para un expediente"
+],
+"a": 3,
+"e": "Se distingue del perito oficial (en relación de dependencia) y del perito de parte."
+},
+{
+"q": "Un test referido al criterio…",
+"o": [
+"Determina el alcance de un estándar o punto de corte absoluto, con clasificación habitualmente binaria",
+"Ubica al individuo en percentiles respecto de un grupo normativo",
+"Carece de estandarización",
+"Solo se usa en clínica"
+],
+"a": 0,
+"e": "Los tests referidos a la norma son los que ubican al sujeto respecto de un grupo normativo."
+},
+{
+"q": "¿Qué distingue a la evaluación forense de la clínica en cuanto a destinatario y confidencialidad?",
+"o": [
+"En ambas la confidencialidad es absoluta",
+"En la forense el informe va a quien solicita la pericia, con confidencialidad restringida",
+"En la clínica el informe va al juez",
+"No hay diferencias"
+],
+"a": 1,
+"e": "En la clínica el foco es el paciente; en la forense, el requirente (juez o fiscal)."
+},
+{
+"q": "Según Echeburúa et al. (2011), los instrumentos HCR-20, SARA o SVA son…",
+"o": [
+"Pruebas estandarizadas con puntos de corte decisivos",
+"Guías estructuradas de análisis, sin reglas de decisión claras ni ponderación definida",
+"Detectores fiables de simulación",
+"Sustitutos de la entrevista pericial"
+],
+"a": 1,
+"e": "No son pruebas estandarizadas en sentido estricto: orientan el juicio profesional estructurado."
+},
+{
+"q": "Un magistrado pide al perito que indique si el denunciante “dice la verdad”. ¿Qué corresponde?",
+"o": [
+"Responder que sí si el relato es coherente",
+"Explicar que no corresponde dictaminar la veracidad testimonial y limitarse a conclusiones técnicas con sus límites",
+"Concluir según el puntaje de un test",
+"Negarse a participar"
+],
+"a": 1,
+"e": "La valoración de la veracidad es facultad del juez."
+},
+{
+"q": "El evaluado pregunta si “todo lo que diga es confidencial”. ¿Cuál es la respuesta profesional?",
+"o": [
+"Aclarar que es una pericia, informar el destino del informe y los límites de la confidencialidad, y recordar que puede negarse",
+"Garantizar confidencialidad absoluta",
+"Evitar el tema",
+"Decir que solo el juez lo leerá"
+],
+"a": 0,
+"e": "Es parte del consentimiento informado en el encuadre pericial."
+}
+]
+},
+"Histopatología Forense": {
+"src": "Guía Académica · Histopatología Forense · Clase 1",
+"url": "https://drive.google.com/file/d/1r76fvQeQCE379Rt1WEYL4qty7RJk1rsW/view",
+"qs": [
+{
+"q": "¿Qué proporción entre el volumen de formol y el tamaño de la pieza se recomienda para una fijación adecuada?",
+"o": [
+"1 a 1",
+"1 a 5",
+"1 a 10",
+"1 a 20"
+],
+"a": 2,
+"e": "El volumen de formol debe ser unas 10 veces el tamaño de la pieza, en un recipiente amplio."
+},
+{
+"q": "¿Qué concentración de formol se recomienda para fijar el encéfalo?",
+"o": [
+"10 %",
+"15 %",
+"20 %",
+"4 %"
+],
+"a": 2,
+"e": "Por su alto contenido lipídico y acuoso, el encéfalo se fija mejor con formol al 20 %, en un recipiente separado del resto de las vísceras."
+},
+{
+"q": "Un corazón llega con periferia firme y pálida y un centro rojo y blando (“crudo”). ¿Cuál es la interpretación más adecuada?",
+"o": [
+"Necrosis isquémica aguda",
+"Artefacto por fijación insuficiente",
+"Miocarditis",
+"Efecto de la congelación"
+],
+"a": 1,
+"e": "El formol penetra lentamente: sin volumen o tiempo suficientes, el centro queda sin fijar."
+},
+{
+"q": "¿Qué práctica debe evitarse con el material destinado a histopatología forense?",
+"o": [
+"Rotular el recipiente",
+"Usar formol al 10 %",
+"Colocarlo en heladera antes de completar la fijación",
+"Usar un recipiente ancho"
+],
+"a": 2,
+"e": "La refrigeración retarda la fijación y la congelación genera artefactos vacuolares."
+},
+{
+"q": "La tinción de Perls pone en evidencia…",
+"o": [
+"Fibrosis colágena",
+"Hierro en siderófagos, orientando a una hemorragia antigua",
+"Amiloide",
+"Grasa intracelular"
+],
+"a": 1,
+"e": "Perls (azul de Prusia) tiñe el hierro almacenado. La tinción de rutina es la hematoxilina-eosina."
+},
+{
+"q": "¿Qué hallazgo NO es típico de un orificio de salida por arma de fuego sin atipias?",
+"o": [
+"Bordes evertidos",
+"Ausencia de anillo de enjugamiento",
+"Metacromasia del colágeno dérmico (signo de Krauland)",
+"Tejido subcutáneo que emerge del canal"
+],
+"a": 2,
+"e": "La metacromasia de Krauland es propia del orificio de entrada, por la acción térmica del proyectil."
+},
+{
+"q": "¿Qué marcador histológico se considera hoy el más confiable de vitalidad de un surco de ahorcadura?",
+"o": [
+"Metacromasia del colágeno",
+"Aplastamiento cutáneo",
+"Degeneración fibrilar del músculo cutáneo o esquelético",
+"Pequeñas hemorragias focales aisladas"
+],
+"a": 2,
+"e": "Así se expuso en clase. El aplastamiento y la metacromasia aislados no alcanzan para afirmar vitalidad."
+}
+]
+},
+"Delitos contra la Integridad Sexual": {
+"src": "Guía de estudio · Clase 3 (sumisión química y examen físico)",
+"url": "https://drive.google.com/file/d/1yQD3HOqFcZNzgqRkbhYOJM2uebuMcKDf/view",
+"qs": [
+{
+"q": "¿Qué es la sumisión química?",
+"o": [
+"El consumo voluntario de alcohol",
+"La administración de una sustancia psicoactiva sin consentimiento para obtener un beneficio, anulando el discernimiento",
+"Una intoxicación accidental",
+"El uso terapéutico de sedantes"
+],
+"a": 1,
+"e": "Se distingue de la vulnerabilidad química: un discernimiento disminuido por consumo voluntario previo, que invalida el consentimiento a una ingesta posterior."
+},
+{
+"q": "¿Cuáles son las tres modalidades de la agresión sexual facilitada por drogas o alcohol (DFSA)?",
+"o": [
+"Leve, moderada y grave",
+"Proactiva, oportunista y mixta",
+"Aguda, crónica y recurrente",
+"Oral, inhalatoria y parenteral"
+],
+"a": 1,
+"e": "La proactiva implica administración deliberada; la oportunista aprovecha un consumo previo; la mixta combina ambas."
+},
+{
+"q": "Un screening toxicológico negativo en un caso de sospecha de sumisión química…",
+"o": [
+"Descarta la administración",
+"No descarta la administración",
+"Prueba que la denuncia es falsa",
+"Reemplaza al método confirmatorio"
+],
+"a": 1,
+"e": "El tamizaje tiene baja especificidad, depende de un punto de corte y de la ventana de detección. La confirmación se hace por espectrometría de masa."
+},
+{
+"q": "¿De qué depende, orientativamente, la ventana de detección de una sustancia?",
+"o": [
+"Del color de la muestra",
+"De la vida media (regla orientativa: unas 5 vidas medias)",
+"Solo del peso corporal",
+"De la hora del día"
+],
+"a": 1,
+"e": "Por eso es crucial tomar la muestra cuanto antes."
+},
+{
+"q": "Ante un examen físico normal y un toxicológico negativo, el perito debe…",
+"o": [
+"Concluir que no hubo abuso",
+"Consignar expresamente que esos hallazgos son compatibles con el abuso y explicar por qué no se espera lesión",
+"Solicitar un nuevo examen invasivo de rutina",
+"No informar nada"
+],
+"a": 1,
+"e": "Criterio de compatibilidad explícita: la ausencia de lesión no descarta el hecho."
+},
+{
+"q": "¿Qué es un “hallazgo inespecífico” según el consenso de actualización de 2023?",
+"o": [
+"Un signo patognomónico de abuso",
+"Un hallazgo positivo explicable por causas médicas diversas, que ni confirma ni descarta el abuso",
+"Un artefacto fotográfico",
+"Una lesión antigua"
+],
+"a": 1,
+"e": "Esta categoría se amplió en 2023. Se recomienda la descripción semiológica por sobre el etiquetado."
+}
+]
+},
+"Toxicología Forense": {
+"src": "Toxicología Forense · Clase 1 (fundamentos)",
+"url": "https://drive.google.com/file/d/13jj0dRbrC-ephixYewV4yK9jsaIr-v0Y/view",
+"qs": [
+{
+"q": "¿Qué consecuencia tiene la ruptura de la cadena de custodia?",
+"o": [
+"Solo retrasa el informe",
+"Invalida el resultado como prueba admisible, por correcta que haya sido la técnica",
+"Obliga a repetir el screening",
+"Ninguna si el resultado es positivo"
+],
+"a": 1,
+"e": "La cadena de custodia es transversal y es condición de validez. Un error preanalítico no puede compensarse después."
+},
+{
+"q": "¿Qué matriz es la de referencia para cuantificar tóxicos en el cadáver?",
+"o": [
+"Sangre cardíaca",
+"Sangre periférica (femoral)",
+"Contenido gástrico",
+"Pool de vísceras"
+],
+"a": 1,
+"e": "La sangre central sufre mayor redistribución post mortem. El “pool de vísceras” es una práctica abandonada."
+},
+{
+"q": "La redistribución post mortem afecta sobre todo a sustancias…",
+"o": [
+"Hidrofílicas y ácidas fuertes",
+"Lipofílicas, básicas débiles y con elevado volumen de distribución",
+"Gaseosas exclusivamente",
+"Metálicas"
+],
+"a": 1,
+"e": "Difunden desde el tubo digestivo, el hígado, el pulmón y el miocardio hacia la sangre: la concentración puede aumentar tras la muerte."
+},
+{
+"q": "En un cadáver en descomposición avanzada con alcoholemia positiva, ¿qué corresponde?",
+"o": [
+"Concluir consumo antemortem",
+"Considerar la producción endógena de etanol y contrastar con orina o humor vítreo",
+"Descartar el resultado sin más",
+"Repetir en sangre cardíaca"
+],
+"a": 1,
+"e": "Las bacterias de la putrefacción producen etanol. El humor vítreo está más aislado de la actividad microbiana."
+},
+{
+"q": "¿Qué técnica es de elección para analizar volátiles como el etanol?",
+"o": [
+"Inmunoensayo",
+"Head-space (por ejemplo, GC-FID)",
+"Cromatografía en capa delgada",
+"Colorimetría de campo"
+],
+"a": 1,
+"e": "Se analiza la fase gaseosa en equilibrio con la muestra; tiene validez legal para la alcoholemia."
+},
+{
+"q": "Ante livideces rojo carminado, además del “toxicológico completo” debe solicitarse…",
+"o": [
+"Búsqueda dirigida de monóxido de carbono",
+"Solo drogas de abuso",
+"Metales pesados",
+"Nada más"
+],
+"a": 0,
+"e": "El “toxicológico completo” busca drogas y medicamentos; las sospechas específicas (CO, cianuro) deben pedirse expresamente."
+},
+{
+"q": "Un resultado positivo de screening…",
+"o": [
+"Es definitivo",
+"Requiere confirmación por un método de mayor especificidad (GC-MS, LC-MS/MS)",
+"Prueba intoxicación",
+"Prueba causa de muerte"
+],
+"a": 1,
+"e": "Presencia no equivale a intoxicación, deterioro ni causalidad: no hay que colapsar esos niveles."
+}
+]
+},
+"Evaluación del Daño Psíquico": {
+"src": "Material de estudio · Daño Psíquico · Clase 2",
+"url": "https://drive.google.com/file/d/1bwu5nGxgUXOKCevgDDsfB4TnUfKc4Up6/view",
+"qs": [
+{
+"q": "¿Cuáles son las tres variables relevantes de la valoración del daño psíquico?",
+"o": [
+"Edad, sexo y nivel educativo",
+"Potencialidad lesiva de los hechos, estado psicopatológico y relación de causalidad",
+"Diagnóstico, tratamiento y pronóstico",
+"Test, entrevista y expediente"
+],
+"a": 1,
+"e": "El perito no determina si los hechos son verdaderos: analiza su potencialidad lesiva en relación con el cuadro hallado."
+},
+{
+"q": "Según los trabajos de Bonanno, ¿cuál es la trayectoria más frecuente tras un trauma?",
+"o": [
+"Cronificación",
+"Respuesta demorada",
+"Resiliencia",
+"Recuperación"
+],
+"a": 2,
+"e": "Presuponer que todo trauma genera un trastorno es el sesgo de partida traumatogénico."
+},
+{
+"q": "Un factor modulador (concausa)…",
+"o": [
+"Explica por sí solo el cuadro",
+"Modula la intensidad del cuadro pero no su aparición: es necesario pero no suficiente",
+"Debe ser posterior a los hechos",
+"Equivale a simulación"
+],
+"a": 1,
+"e": "El factor etiológico, en cambio, es anterior al cuadro y tiene una potencialidad lesiva equivalente."
+},
+{
+"q": "La disimulación se caracteriza por…",
+"o": [
+"Exagerar síntomas para una indemnización",
+"Ocultar o minimizar el cuadro (por ejemplo, para proteger al victimario)",
+"Inventar hechos",
+"No colaborar"
+],
+"a": 1,
+"e": "En toda distorsión hay que buscar el beneficio secundario."
+},
+{
+"q": "¿Qué ilustra el estudio con veteranos (tasa cardíaca, presión arterial y EMG) sobre la selección de pruebas?",
+"o": [
+"Que siempre conviene sumar más pruebas",
+"La validez incremental: más pruebas no implican mejor diagnóstico",
+"Que la fisiología reemplaza a los tests",
+"Que el EMG es la mejor prueba"
+],
+"a": 1,
+"e": "La tasa cardíaca clasificó cerca del 75 %, la presión arterial lo llevó a cerca del 80 % y el EMG ya no aportó."
+},
+{
+"q": "Si no se hallan indicadores de daño, ¿cómo debe redactarse el informe?",
+"o": [
+"“No hay daño compatible con el hecho”",
+"“No se observan indicadores compatibles con hechos como los denunciados”, aclarando que ello no implica que el hecho no existió",
+"“El hecho no ocurrió”",
+"“La denuncia es falsa”"
+],
+"a": 1,
+"e": "El perito no acredita la ocurrencia de los hechos; la resiliencia puede explicar la ausencia de daño."
+},
+{
+"q": "¿Qué divergencia existe entre DSM-5 y CIE-11 respecto del TEPT complejo?",
+"o": [
+"Ninguna",
+"La CIE-11 lo distingue explícitamente del TEPT; el DSM-5 incorporó parte de su sintomatología sin separarlo",
+"El DSM-5 lo creó y la CIE-11 lo eliminó",
+"Ambos lo consideran un trastorno de personalidad"
+],
+"a": 1,
+"e": "El TEPT complejo se asocia a victimización cronificada e interpersonal."
+}
+]
+},
+"Autopsia Psicológica": {
+"src": "Guía de estudio · Clase 2 (MAPI y contexto jurídico)",
+"url": "https://drive.google.com/file/d/1nBLd5f8vDY39EDFp1VyTdWPooUrwDOEN/view",
+"qs": [
+{
+"q": "¿Qué sesgo eliminó específicamente el protocolo MAPI respecto de las guías abiertas anteriores?",
+"o": [
+"El sesgo de la fuente (catatímico)",
+"El sesgo del entrevistador, mediante ítems cerrados y definición operacional de variables",
+"Todo sesgo posible",
+"El sesgo de confirmación del juez"
+],
+"a": 1,
+"e": "El sesgo catatímico (idealización o denigración del fallecido por parte de la fuente) no se elimina con el protocolo."
+},
+{
+"q": "¿Por qué el número de entrevistados en el MAPI debe ser impar (mínimo tres)?",
+"o": [
+"Por costumbre",
+"Para evitar empates: solo vale la información recurrente en más del 50 % de las fuentes",
+"Para cumplir un plazo procesal",
+"Porque lo exige el CPP"
+],
+"a": 1,
+"e": "La regla del 50 % exige un número impar de fuentes para el cotejo."
+},
+{
+"q": "¿Qué diferencia hay entre un precipitante y la causa de un suicidio?",
+"o": [
+"Son sinónimos",
+"El precipitante explica por qué ocurrió en ese momento y no en otro, pero no es la causa",
+"La causa siempre es un evento reciente",
+"El precipitante es siempre un trastorno mental"
+],
+"a": 1,
+"e": "Confundir precipitante con causa es un error frecuente en los informes."
+},
+{
+"q": "¿Qué distingue la admisibilidad de la valoración probatoria de un informe?",
+"o": [
+"Son lo mismo",
+"Ser aceptado en juicio no garantiza tener peso para fundar la sentencia",
+"La valoración ocurre antes que la admisibilidad",
+"La admisibilidad depende del perito"
+],
+"a": 1,
+"e": "La valoración depende de cómo se sostenga la pericia en la audiencia oral."
+},
+{
+"q": "¿Qué recomendó el docente respecto de la palabra “probabilidad” en las conclusiones?",
+"o": [
+"Usarla siempre",
+"Evitarla si no hay un cálculo matemático detrás y preferir “altamente compatible con”",
+"Expresarla en porcentajes estimados",
+"Reemplazarla por “certeza”"
+],
+"a": 1,
+"e": "La contraparte puede exigir su expresión matemática y debilitar el informe."
+},
+{
+"q": "En el análisis de evidencia digital, ¿qué rol corresponde al psicólogo?",
+"o": [
+"Extraer personalmente los datos del celular",
+"Solicitar formalmente la extracción a un perito informático e interpretar psicológicamente la información",
+"Revisar redes sociales por su cuenta",
+"Ninguno"
+],
+"a": 1,
+"e": "Obtener evidencia digital sin cadena de custodia puede invalidarla."
+}
+]
+},
+"Genética Forense": {
+"src": "Apuntes · Genética Forense · Clase 1",
+"url": "https://drive.google.com/file/d/1skatL0l58Kz00xL1rmzK5JWJpOGpjfwp/view",
+"qs": [
+{
+"q": "¿Qué técnica revolucionó el análisis de muestras exiguas o degradadas, al permitir amplificar ADN in vitro?",
+"o": [
+"RFLP",
+"PCR (Kary Mullis)",
+"Sistema ABO",
+"HLA"
+],
+"a": 1,
+"e": "La PCR permite trabajar incluso con el ADN de una sola célula. Las proteínas del sistema ABO son lábiles y requieren muestras frescas y abundantes."
+},
+{
+"q": "¿Por qué los marcadores STR forenses se buscan en regiones de ADN no codificante?",
+"o": [
+"Porque son más fáciles de extraer",
+"Para no revelar datos médicos ni rasgos de salud protegidos",
+"Porque el ADN codificante no varía",
+"Por exigencia del kit"
+],
+"a": 1,
+"e": "El 99,7 % del ADN es idéntico entre las personas; la variabilidad útil se busca en regiones no codificantes."
+},
+{
+"q": "¿Cómo se ve la amelogenina en un perfil de origen masculino (XY)?",
+"o": [
+"Un solo pico de 106 pb",
+"Dos picos: 106 pb (X) y 112 pb (Y)",
+"Un pico de 112 pb",
+"No se detecta"
+],
+"a": 1,
+"e": "Un perfil femenino (XX) muestra un único pico de 106 pb."
+},
+{
+"q": "¿Qué sistema de marcadores es de elección en restos muy degradados y para reconstruir el linaje materno?",
+"o": [
+"STR autosómicos",
+"Cromosoma Y",
+"ADN mitocondrial",
+"Cromosoma X"
+],
+"a": 2,
+"e": "Tiene cientos de copias por célula, pero no individualiza: toda la línea materna comparte la misma secuencia."
+},
+{
+"q": "Un pelo caído naturalmente, en fase telógena y sin bulbo, debe derivarse a…",
+"o": [
+"ADN nuclear (STR)",
+"ADN mitocondrial del tallo",
+"Grupo ABO",
+"Descarte"
+],
+"a": 1,
+"e": "Sin bulbo no hay núcleos celulares, por lo que el análisis nuclear fallaría."
+},
+{
+"q": "Si el perfil de la evidencia difiere del sospechoso en uno o más marcadores autosómicos, el resultado es…",
+"o": [
+"No exclusión",
+"Exclusión categórica",
+"Inconcluso siempre",
+"Inclusión parcial"
+],
+"a": 1,
+"e": "Ante una coincidencia, en cambio, se calcula la probabilidad de coincidencia al azar en la población."
+},
+{
+"q": "¿Para qué sirve la base de datos de eliminación?",
+"o": [
+"Para eliminar perfiles de condenados",
+"Para detectar contaminación con los perfiles del personal del gabinete y el laboratorio",
+"Para borrar muestras agotadas",
+"Para excluir familiares"
+],
+"a": 1,
+"e": "Es un control de calidad frente a la contaminación accidental."
+}
+]
+},
+"Documentología (Caligráficos e Informáticos)": {
+"src": "Documento de estudio · Documentología («Aula 1»)",
+"url": "https://drive.google.com/file/d/1qprd8PWundSs0Uj9qDrhAARXuThpi4LC/view",
+"qs": [
+{
+"q": "¿Qué tres atributos integran la tríada de seguridad de la información (CIA)?",
+"o": [
+"Control, identidad y autoría",
+"Confidencialidad, integridad y disponibilidad",
+"Cifrado, inviolabilidad y auditoría",
+"Custodia, informe y análisis"
+],
+"a": 1,
+"e": "Toda conducta termina vulnerando alguno de estos tres atributos."
+},
+{
+"q": "¿Qué ley reformó el Código Penal argentino en 2008 para tipificar los delitos informáticos?",
+"o": [
+"Ley 25.506",
+"Ley 26.388",
+"Ley 26.904",
+"Ley 27.436"
+],
+"a": 1,
+"e": "La Ley 26.904 (2013) incorporó el grooming; la 27.436 (2018) penalizó la tenencia simple de MASI; la 25.506 es la de firma digital."
+},
+{
+"q": "La imagen escaneada de una firma manuscrita es…",
+"o": [
+"Firma digital",
+"Firma electrónica",
+"Firma digitalizada (no es firma digital ni electrónica)",
+"Firma ológrafa válida"
+],
+"a": 2,
+"e": "La firma digital (Ley 25.506) presume autoría e integridad; la electrónica debe acreditarse si se la desconoce."
+},
+{
+"q": "¿En qué tipo de criptografía se basa la firma digital?",
+"o": [
+"Simétrica",
+"Asimétrica (par de claves privada y pública)",
+"Sin criptografía",
+"Cuántica"
+],
+"a": 1,
+"e": "Se firma con la clave privada (en rigor, sobre el hash del documento) y se verifica con la pública."
+},
+{
+"q": "¿Qué es un automatismo caligráfico?",
+"o": [
+"Un rasgo voluntario y estético",
+"Un gesto gráfico involuntario y propio que individualiza la escritura",
+"Un error ortográfico",
+"Un tipo de tinta"
+],
+"a": 1,
+"e": "El cotejo consiste en hallar, valorar, cuantificar y describir automatismos, y luego compararlos."
+},
+{
+"q": "¿Por qué una firma fotocopiada o escaneada no puede peritarse como auténtica?",
+"o": [
+"Porque está prohibido por ley",
+"Porque es una imagen de firma: quedan truncos la presión, los enlaces, los ataques y los automatismos esenciales",
+"Porque siempre es falsa",
+"Porque requiere ADN"
+],
+"a": 1,
+"e": "El dictamen categórico de autenticidad no es posible y debe declararse expresamente."
+}
+]
+},
+"Perfilación Forense y Serialidad Criminal": {
+"src": "Documento de estudio · Sesión 1",
+"url": "https://drive.google.com/file/d/1maWK-8WP4FbLBxPaLFthG5MJzQ8NnVur/view",
+"qs": [
+{
+"q": "Según el criterio de la clase, ¿cuál es el elemento determinante y excluyente de la delincuencia serial?",
+"o": [
+"Un mínimo de tres víctimas",
+"El período de enfriamiento emocional entre los actos",
+"El componente sexual",
+"La reincidencia tras una condena"
+],
+"a": 1,
+"e": "El período de enfriamiento no es una constante matemática: varía a lo largo de la trayectoria del mismo autor."
+},
+{
+"q": "Según Ferguson et al. (2003), ¿por qué un sicario que mata a cuatro personas no es, en sentido estricto, un asesino en serie?",
+"o": [
+"Porque no tiene enfriamiento",
+"Porque su víctima es funcional: un medio para un fin económico",
+"Porque el FBI exige cinco víctimas",
+"Porque actúa en una organización"
+],
+"a": 1,
+"e": "La víctima instrumental distingue al sicariato de la serialidad."
+},
+{
+"q": "En la clasificación del FBI, la ausencia de conciencia forense caracteriza al…",
+"o": [
+"Asesino organizado",
+"Asesino desorganizado",
+"Violador de poder-reafirmación",
+"Criminal serial por interés"
+],
+"a": 1,
+"e": "El polo organizado planifica, selecciona a la víctima y evita dejar indicios."
+},
+{
+"q": "ETA deslegitimando a los tribunales que la juzgaban ejemplifica la técnica de neutralización de…",
+"o": [
+"Negación del daño",
+"Negación de la víctima",
+"Condenar a los que condenan",
+"Apelar a algo superior"
+],
+"a": 2,
+"e": "Las técnicas de neutralización permiten al autor justificar su conducta."
+},
+{
+"q": "¿Qué cuadro clínico tiene mayor peso explicativo en la delincuencia serial?",
+"o": [
+"Esquizofrenia",
+"Trastorno antisocial, particularmente la psicopatía",
+"TEPT",
+"Trastorno bipolar"
+],
+"a": 1,
+"e": "Aun así, no todo psicópata es potencialmente un asesino en serie: hay distintos grados de integración social."
+},
+{
+"q": "¿Quién acuñó en 1930 el término “Serienmörder”?",
+"o": [
+"Robert Ressler",
+"Ernst Gennat",
+"Hans Gross",
+"Vicente Garrido"
+],
+"a": 1,
+"e": "Ernst Gennat fue comisario de la policía de Berlín."
+},
+{
+"q": "¿Qué tipo de violador manifiesta una falsa gentileza hacia la víctima?",
+"o": [
+"Iracundo vengativo",
+"Iracundo excitado",
+"Poder-asertivo",
+"Poder-reafirmación"
+],
+"a": 3,
+"e": "Busca reafirmar su sensación de poder y adecuación."
+}
+]
+},
+"Neuropsiquiatría Forense": {
+"src": "Guía de estudio · Neuropsiquiatría Forense · Clase 3",
+"url": "https://drive.google.com/file/d/14XngnvZz1dp_JqqIhtiez6qi_ryOl6uD/view",
+"qs": [
+{
+"q": "¿Qué proceso del neurodesarrollo se relaciona más directamente con la organización laminar de la corteza y su alteración en la esquizofrenia?",
+"o": [
+"Apoptosis",
+"Migración neuronal",
+"Mielinización",
+"Poda sináptica"
+],
+"a": 1,
+"e": "Las alteraciones de la migración neuronal afectan la organización en capas de la corteza."
+},
+{
+"q": "La lesión bilateral del complejo amigdalino se asocia clásicamente con…",
+"o": [
+"Aumento de la agresividad dirigida",
+"Ausencia de conducta agresiva",
+"Alucinaciones visuales",
+"Mejoría de la memoria episódica"
+],
+"a": 1,
+"e": "La amígdala participa en la valoración emocional y en la respuesta agresiva."
+},
+{
+"q": "¿A qué demencia corresponde el patrón de “biblioteca desordenada”, en el que las claves facilitadoras permiten reconstruir el recuerdo?",
+"o": [
+"Alzheimer",
+"Frontotemporal",
+"Demencia asociada al Parkinson",
+"Creutzfeldt-Jakob"
+],
+"a": 2,
+"e": "En el Alzheimer, en cambio, la falla es de almacenamiento: las claves no ayudan."
+},
+{
+"q": "El alelo ε4 de la APOE (cromosoma 19) es, respecto del Alzheimer, un factor de…",
+"o": [
+"Causalidad determinista",
+"Susceptibilidad",
+"Protección",
+"Diagnóstico definitivo"
+],
+"a": 1,
+"e": "Aumenta el riesgo, pero no determina la enfermedad."
+},
+{
+"q": "La desinhibición sexual y las conductas socialmente inapropiadas de aparición temprana son más características de…",
+"o": [
+"Alzheimer",
+"Demencia frontotemporal",
+"Demencia asociada al VIH",
+"Deterioro cognitivo leve"
+],
+"a": 1,
+"e": "Es clave en pericias laborales y civiles con cambios conductuales sin alteración evidente de la memoria."
+},
+{
+"q": "Un PET con PiB que muestra una alta carga de beta-amiloide permite, por sí solo…",
+"o": [
+"Establecer la capacidad para testar",
+"Confirmar el Alzheimer sin evaluación clínica",
+"Estimar la carga de placas, sin determinar el impacto funcional",
+"Descartar otras demencias"
+],
+"a": 2,
+"e": "La capacidad civil exige una evaluación clínica y funcional referida al momento del acto."
+}
+]
+},
+"Antropología Forense": {
+"src": "Guía de estudio · Antropología Forense · Clase 1",
+"url": "https://drive.google.com/file/d/1lYqmcrHfDY674NUyIc_RyLiaMuUKjrHy/view",
+"qs": [
+{
+"q": "¿Qué diferencia central existe entre la definición de la ABFA y la de la ALAF/GLAAF?",
+"o": [
+"Ninguna",
+"La ALAF/GLAAF incorpora la dimensión social y comunitaria y el apoyo al trabajo humanitario",
+"La ABFA incluye la arqueología y la ALAF no",
+"La ALAF excluye el esqueleto"
+],
+"a": 1,
+"e": "La ABFA se centra en la antropología física aplicada al esqueleto en el proceso médico-legal."
+},
+{
+"q": "¿Qué motivó la creación del EAAF en 1984?",
+"o": [
+"Una ley de la dictadura",
+"Las exhumaciones de 1983-1984, hechas con maquinaria pesada y sin experiencia en restos óseos, que destruyeron contexto y evidencia",
+"Un convenio con el FBI",
+"La creación de la ALAF"
+],
+"a": 1,
+"e": "Esas exhumaciones evidenciaron la necesidad de una alternativa científica."
+},
+{
+"q": "¿Qué es la GLAAF?",
+"o": [
+"Un laboratorio de ADN",
+"La Guía Latinoamericana de Buenas Prácticas de la ALAF",
+"Una base de datos de desaparecidos",
+"Un tribunal internacional"
+],
+"a": 1,
+"e": "La ALAF se creó en 2003 para nuclear a la región y fijar estándares comunes."
+},
+{
+"q": "¿Por qué en Argentina, Guatemala y Perú la disciplina siguió una lógica distinta?",
+"o": [
+"Por falta de universidades",
+"Porque se desarrolló por fuera del sistema forense oficial, para investigar violaciones a los derechos humanos con independencia del Estado",
+"Porque la impulsó el FBI",
+"Porque solo se aplicó a la arqueología"
+],
+"a": 1,
+"e": "Otros países la incorporaron directamente a su sistema oficial desde los años ochenta."
+},
+{
+"q": "¿Qué aporta específicamente la arqueología al trabajo antropológico forense?",
+"o": [
+"El perfil biológico",
+"La recuperación planificada de los restos y del contexto del hallazgo",
+"El análisis de ADN",
+"La autopsia"
+],
+"a": 1,
+"e": "La antropología física aporta el perfil biológico y la social, el contexto, los vínculos y las familias."
+},
+{
+"q": "¿Qué es el “efecto CSI”?",
+"o": [
+"Una técnica de laboratorio",
+"Expectativas irreales de la Justicia y la sociedad sobre la velocidad y la certeza de los resultados forenses",
+"Un sesgo del perito",
+"Un protocolo de escena"
+],
+"a": 1,
+"e": "Por eso se insiste en la transparencia y en la comunicación con los familiares."
+}
+]
+}
+};
+
+</script>
+<script>/* quiz.js */
+// Sala de interrogatorio · juego de preguntas de repaso por materia cursada (MCF UBA)
+// Usa window.MCF_QUIZ (quiz-data.js) y el cronograma de window.MCF (data.js).
+(function(){
+  const BANK = window.MCF_QUIZ || {};
+  const M = window.MCF || {};
+  const { OBLIGATORIAS = [], TESIS = {}, ESPECIFICAS = [], PAQUETES = [] } = M;
+  const host = document.getElementById('rutaRepaso');
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const P = iso => { const a=iso.split('-').map(Number); return new Date(a[0],a[1]-1,a[2]); };
+  const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const KEY = 'mcf-quiz-v1';
+  const LET = ['A','B','C','D','E'];
+
+  // ── materias cursadas (inicio ≤ hoy) que tienen banco de preguntas ──
+  const PAQ = id => PAQUETES.find(p=>p.id===id);
+  const subjects = [];
+  OBLIGATORIAS.forEach(s=>{ if(BANK[s.title]) subjects.push({ title:s.title, area:s.area||'', group:'Obligatoria', tag:'N°'+String(s.n).padStart(2,'0'), start:P(s.dates[0]) }); });
+  if(TESIS.title && BANK[TESIS.title] && TESIS.dates) subjects.push({ title:TESIS.title, area:TESIS.area||'', group:'Taller', tag:'Tesis', start:P(TESIS.dates[0]) });
+  ESPECIFICAS.forEach(s=>{ const p=PAQ(s.paq); if(BANK[s.title] && p) subjects.push({ title:s.title, area:s.area||'', group:'Paquete '+p.id, paq:p.id, color:p.color, tag:'Paquete '+p.id, start:P(p.dates[0]) }); });
+  const cursadas = subjects.filter(s=>s.start<=TODAY).sort((a,b)=>a.start-b.start);
+  const byTitle = {}; cursadas.forEach(s=>byTitle[s.title]=s);
+
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+  let store = load();
+
+  function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function rank(p){
+    if(p>=1) return { t:'Perito de excelencia', i:'🏅', m:'Expediente impecable: dominás los contenidos de la guía.' };
+    if(p>=.8) return { t:'Comisario/a', i:'🎖️', m:'Muy buen nivel. Repasá la explicación de lo que falló y vas por el pleno.' };
+    if(p>=.6) return { t:'Inspector/a', i:'🔎', m:'Vas bien encaminado/a. Volvé sobre los puntos marcados en la guía.' };
+    if(p>=.4) return { t:'Detective en formación', i:'🕵️', m:'Hay pistas sin resolver: releé la guía y volvé a interrogar.' };
+    return { t:'Cadete', i:'📂', m:'Conviene repasar la guía de estudio completa antes de reintentar.' };
+  }
+
+  if(!host){ window.MCF_QUIZ_UI = { has:()=>false, open(){}, openPaq(){} }; return; }
+
+  // ── estilos propios ──
+  if(!document.getElementById('quiz-css')){
+    const st=document.createElement('style'); st.id='quiz-css';
+    st.textContent = [
+      '.qz{margin-top:34px;border:1px solid rgba(71,215,232,.2);border-radius:20px;background:linear-gradient(180deg,rgba(13,19,32,.92),rgba(7,11,20,.96));padding:clamp(18px,3vw,30px);position:relative;overflow:hidden}',
+      '.qz::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 100% 0%,rgba(139,124,246,.10),transparent 70%),radial-gradient(ellipse 50% 40% at 0% 100%,rgba(71,215,232,.07),transparent 70%)}',
+      '.qz>*{position:relative}',
+      '.qz-head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}',
+      '.qz-kick{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}',
+      '.qz-h{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.15;margin-top:4px}',
+      '.qz-sub{color:var(--ink-dim);font-size:.92rem;max-width:62ch;margin-top:6px}',
+      '.qz-stats{display:flex;gap:10px;flex-wrap:wrap}',
+      '.qz-stat{border:1px solid var(--line-2);border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.02);min-width:120px}',
+      '.qz-stat span{display:block;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}',
+      '.qz-stat b{font-weight:600;font-size:1.15rem}',
+      '.qz-filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}',
+      '.qz-chip{font:inherit;font-size:.82rem;color:var(--ink-dim);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}',
+      '.qz-chip:hover{color:var(--ink);border-color:rgba(71,215,232,.5)}',
+      '.qz-chip[aria-pressed="true"]{color:#06070e;background:var(--cyan);border-color:var(--cyan);font-weight:600}',
+      '.qz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}',
+      '.qz-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-2);border-radius:14px;padding:14px 14px 12px;background:rgba(255,255,255,.022);min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s}',
+      '.qz-card:hover{border-color:rgba(71,215,232,.45);transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(71,215,232,.45)}',
+      '.qz-card.flash{animation:qzFlash 1.6s ease-out 1}',
+      '@keyframes qzFlash{0%,40%{box-shadow:0 0 0 2px var(--cyan),0 0 26px rgba(71,215,232,.5)}100%{box-shadow:none}}',
+      '.qz-ct{display:flex;justify-content:space-between;gap:8px;align-items:center;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}',
+      '.qz-ct i{font-style:normal;white-space:nowrap;flex:none;border-radius:6px;padding:2px 7px;background:rgba(71,215,232,.12);color:var(--cyan)}',
+      '.qz-card h4{font-weight:500;font-size:1rem;line-height:1.3;overflow-wrap:anywhere}',
+      '.qz-src{font-size:.8rem;color:var(--ink-faint);overflow-wrap:anywhere}',
+      '.qz-best{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink-dim);margin-top:auto}',
+      '.qz-meter{flex:1;height:6px;border-radius:6px;background:rgba(148,163,184,.15);overflow:hidden}',
+      '.qz-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:6px}',
+      '.qz-go{font:inherit;font-weight:600;font-size:.88rem;color:#06070e;background:var(--cyan);border:0;border-radius:10px;padding:9px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .2s,transform .15s}',
+      '.qz-go:hover{filter:brightness(1.1)} .qz-go:active{transform:scale(.98)}',
+      '.qz-go.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);font-weight:500}',
+      '.qz-go.ghost:hover{border-color:rgba(71,215,232,.55)}',
+      'a.qz-go{text-decoration:none}',
+      '.qz-empty{color:var(--ink-dim);font-size:.9rem;padding:10px 0}',
+      // juego
+      '.qz-play{border:1px solid rgba(71,215,232,.35);border-radius:16px;background:rgba(5,8,13,.75);padding:clamp(16px,3vw,26px);margin-bottom:18px;scroll-margin-top:calc(var(--nav-h) + var(--tick-h) + 16px)}',
+      '.qz-ptop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}',
+      '.qz-pt{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}',
+      '.qz-pn{font-weight:500;font-size:1.05rem;margin-top:2px;overflow-wrap:anywhere}',
+      '.qz-x{font:inherit;font-size:.85rem;color:var(--ink-dim);background:transparent;border:1px solid var(--line-2);border-radius:10px;padding:7px 12px;min-height:38px;cursor:pointer}',
+      '.qz-x:hover{color:var(--ink);border-color:rgba(71,215,232,.5)}',
+      '.qz-hud{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0 6px;font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-dim)}',
+      '.qz-hud b{color:var(--ink);font-weight:700}',
+      '.qz-dots{display:flex;gap:6px;flex:1;min-width:140px}',
+      '.qz-dots i{flex:1;height:6px;border-radius:4px;background:rgba(148,163,184,.18)}',
+      '.qz-dots i.ok{background:var(--lime)} .qz-dots i.ko{background:#ff6b7d} .qz-dots i.cur{background:var(--cyan)}',
+      '.qz-q{font-size:clamp(1.02rem,2.4vw,1.2rem);font-weight:500;line-height:1.45;margin:14px 0 14px}',
+      '.qz-opts{display:grid;gap:9px;list-style:none}',
+      '.qz-opt{width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);background:rgba(255,255,255,.03);border:1px solid var(--line-2);border-radius:12px;padding:11px 14px;min-height:48px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .15s,background .15s}',
+      '.qz-opt:hover:not([disabled]){border-color:rgba(71,215,232,.6);background:rgba(71,215,232,.06)}',
+      '.qz-opt .l{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-family:"Space Mono",monospace;font-size:12px;font-weight:700;background:rgba(148,163,184,.14);color:var(--ink-dim)}',
+      '.qz-opt span.t{overflow-wrap:anywhere;padding-top:1px}',
+      '.qz-opt[disabled]{cursor:default}',
+      '.qz-opt.right{border-color:var(--lime);background:rgba(184,224,92,.10)} .qz-opt.right .l{background:var(--lime);color:#06070e}',
+      '.qz-opt.wrong{border-color:#ff6b7d;background:rgba(255,107,125,.10)} .qz-opt.wrong .l{background:#ff6b7d;color:#06070e}',
+      '.qz-opt.dim{opacity:.55}',
+      '.qz-fb{margin-top:14px;border-radius:12px;padding:12px 14px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);font-size:.92rem;line-height:1.5}',
+      '.qz-fb.ok{border-color:rgba(184,224,92,.5)} .qz-fb.ko{border-color:rgba(255,107,125,.5)}',
+      '.qz-fb strong{display:block;margin-bottom:4px}',
+      '.qz-fb.ok strong{color:var(--lime)} .qz-fb.ko strong{color:#ff8a98}',
+      '.qz-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}',
+      '.qz-kb{font-size:.78rem;color:var(--ink-faint);margin-left:auto}',
+      '.qz-end{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;margin-top:12px}',
+      '.qz-ring{--p:0;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(148,163,184,.16) 0)}',
+      '.qz-ring div{width:88px;height:88px;border-radius:50%;background:#070b14;display:grid;place-items:center;text-align:center;line-height:1.1}',
+      '.qz-ring b{font-size:1.5rem;font-weight:600} .qz-ring small{display:block;font-size:.7rem;color:var(--ink-faint);font-family:"Space Mono",monospace}',
+      '.qz-rank{font-family:"Fraunces",Georgia,serif;font-size:1.4rem;font-weight:500}',
+      '.qz-msg{color:var(--ink-dim);font-size:.92rem;margin-top:4px}',
+      '.qz-miss{margin-top:16px;display:grid;gap:8px}',
+      '.qz-miss h5{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:400}',
+      '.qz-mi{border-left:3px solid #ff6b7d;padding:6px 12px;background:rgba(255,107,125,.05);border-radius:0 10px 10px 0;font-size:.88rem}',
+      '.qz-mi b{font-weight:500} .qz-mi span{display:block;color:var(--lime);margin-top:2px}',
+      '.qz-note{font-size:.78rem;color:var(--ink-faint);margin-top:16px}',
+      '.r3-sign-in .r3-quiz{display:flex;width:100%;justify-content:center;margin-top:7px;background:rgba(71,215,232,.22);border-color:rgba(71,215,232,.85)}',
+      '.r3-sign-in .r3-quiz:hover{background:rgba(71,215,232,.36)}',
+      '.rl-quiz{font:inherit;font-size:.78rem;color:var(--cyan);background:transparent;border:1px solid rgba(71,215,232,.4);border-radius:999px;padding:3px 10px;min-height:28px;cursor:pointer;margin-left:8px}',
+      '.m-quiz{display:flex;align-items:center;gap:14px;width:100%;margin-top:14px;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(100deg,rgba(71,215,232,.12),rgba(139,124,246,.10));border:1px solid rgba(71,215,232,.4);border-radius:14px;padding:12px 16px;cursor:pointer}',
+      '.m-quiz:hover{border-color:var(--cyan)} .m-quiz .qi{font-size:1.4rem} .m-quiz small{display:block;color:var(--ink-dim);font-size:.8rem}',
+      '@media(max-width:560px){.qz-end{grid-template-columns:1fr;justify-items:start}.qz-kb{display:none}.qz-stat{min-width:0;flex:1}}',
+      '@media(pointer:coarse){.r3-sign-in .r3-open{min-height:44px}.qz-chip{min-height:44px}.qz-go,.qz-x{min-height:48px}.rl-quiz{min-height:40px}}',
+      '@media(prefers-reduced-motion:reduce){.qz-card,.qz-card:hover{transform:none;transition:none}.qz-card.flash{animation:none;outline:2px solid var(--cyan)}}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  // ── estructura ──
+  const groups = ['Todas'].concat(Array.from(new Set(cursadas.map(s=>s.group==='Taller'?'Obligatoria':s.group))));
+  host.className='qz';
+  host.setAttribute('aria-labelledby','qzTitle');
+  host.innerHTML =
+    '<div class="qz-head"><div><div class="qz-kick">Sala de interrogatorio · repaso</div>'+
+      '<h3 class="qz-h" id="qzTitle">Interrogá cada materia que ya cursaste</h3>'+
+      '<p class="qz-sub">Preguntas de opción múltiple elaboradas a partir de las <b style="color:#fff">guías de estudio cargadas en Drive</b>. Cada respuesta trae su explicación y tu mejor puntaje queda guardado en este navegador.</p></div>'+
+      '<div class="qz-stats" id="qzStats"></div></div>'+
+    '<div id="qzPlay" class="qz-play" hidden tabindex="-1" aria-labelledby="qzPn"></div>'+
+    '<div class="qz-filters" role="group" aria-label="Filtrar expedientes">'+groups.map((g,i)=>'<button type="button" class="qz-chip" data-g="'+esc(g)+'" aria-pressed="'+(i===0)+'">'+esc(g==='Obligatoria'?'Obligatorias':g)+'</button>').join('')+'<button type="button" class="qz-chip" data-g="__pend" aria-pressed="false">Sin repasar</button></div>'+
+    '<div class="qz-grid" id="qzGrid"></div>'+
+    '<p class="qz-note">Material de autoestudio: no reemplaza la bibliografía ni los criterios de evaluación de cada cátedra. Se suman materias a medida que avanza el cronograma.</p>';
+  const gridEl = host.querySelector('#qzGrid');
+  const statsEl = host.querySelector('#qzStats');
+  const playEl = host.querySelector('#qzPlay');
+  let filter = 'Todas';
+
+  function renderStats(){
+    const done = cursadas.filter(s=>store[s.title]);
+    const tot = done.reduce((a,s)=>a+store[s.title].total,0), ok = done.reduce((a,s)=>a+store[s.title].best,0);
+    statsEl.innerHTML =
+      '<div class="qz-stat"><span>Expedientes</span><b>'+done.length+'<small style="color:var(--ink-faint);font-weight:400">/'+cursadas.length+'</small></b></div>'+
+      '<div class="qz-stat"><span>Mejor promedio</span><b>'+(tot?Math.round(ok/tot*100)+'%':'—')+'</b></div>'+
+      '<div class="qz-stat"><span>Preguntas</span><b>'+cursadas.reduce((a,s)=>a+BANK[s.title].qs.length,0)+'</b></div>';
+  }
+  function renderGrid(){
+    const list = cursadas.filter(s=> filter==='Todas' ? true : filter==='__pend' ? !store[s.title] : (s.group===filter || (filter==='Obligatoria' && s.group==='Taller')));
+    if(!list.length){ gridEl.innerHTML='<p class="qz-empty">'+(filter==='__pend'?'¡Repasaste todas las materias cursadas! 🎉':'No hay materias en este filtro.')+'</p>'; return; }
+    gridEl.innerHTML = list.map(s=>{
+      const b=BANK[s.title], r=store[s.title];
+      const pct = r ? Math.round(r.best/r.total*100) : 0;
+      return '<article class="qz-card" data-t="'+esc(s.title)+'">'+
+        '<div class="qz-ct"><span>'+esc(s.tag)+(s.area?' · '+esc(s.area):'')+'</span><i>'+b.qs.length+' preg.</i></div>'+
+        '<h4>'+esc(s.title)+'</h4>'+
+        '<div class="qz-src">📄 '+esc(b.src)+'</div>'+
+        '<div class="qz-best">'+(r ? '<span>Mejor: <b style="color:var(--ink)">'+r.best+'/'+r.total+'</b></span><span class="qz-meter" aria-hidden="true"><i style="width:'+pct+'%"></i></span>' : '<span>Sin repasar todavía</span>')+'</div>'+
+        '<button type="button" class="qz-go" data-start="'+esc(s.title)+'" aria-label="Iniciar interrogatorio de '+esc(s.title)+'">🕵️ '+(r?'Volver a interrogar':'Iniciar interrogatorio')+'</button>'+
+      '</article>';
+    }).join('');
+  }
+  host.querySelectorAll('.qz-chip').forEach(c=>c.addEventListener('click',()=>{
+    filter=c.dataset.g; host.querySelectorAll('.qz-chip').forEach(x=>x.setAttribute('aria-pressed', String(x===c))); renderGrid();
+  }));
+  gridEl.addEventListener('click',e=>{ const b=e.target.closest('[data-start]'); if(b) start(b.dataset.start); });
+
+  // ── partida ──
+  let game = null;
+  function start(title, onlyIdx){
+    const b=BANK[title]; if(!b || !byTitle[title]) return;
+    let pool = b.qs.map((q,i)=>({ q, i }));
+    if(onlyIdx && onlyIdx.length) pool = pool.filter(x=>onlyIdx.indexOf(x.i)>=0);
+    game = { title, qs: shuffle(pool).map(x=>{ const order=shuffle(x.q.o.map((t,k)=>k)); return { src:x.i, q:x.q.q, e:x.q.e, o:order.map(k=>x.q.o[k]), a:order.indexOf(x.q.a) }; }), k:0, ok:0, streak:0, best:0, res:[], partial: !!(onlyIdx&&onlyIdx.length) };
+    playEl.hidden=false;
+    renderQ();
+    playEl.scrollIntoView({ behavior: reduced?'auto':'smooth', block:'start' });
+    playEl.focus({ preventScroll:true });
+  }
+  function head(){
+    const s=byTitle[game.title];
+    return '<div class="qz-ptop"><div><div class="qz-pt">Interrogatorio · '+esc(s.tag)+(game.partial?' · solo errores':'')+'</div><div class="qz-pn" id="qzPn">'+esc(game.title)+'</div></div>'+
+      '<button type="button" class="qz-x" data-act="close">✕ Volver a los expedientes</button></div>';
+  }
+  function dots(){
+    return '<div class="qz-dots" aria-hidden="true">'+game.qs.map((q,i)=>'<i class="'+(i<game.res.length?(game.res[i]?'ok':'ko'):(i===game.k?'cur':''))+'"></i>').join('')+'</div>';
+  }
+  function renderQ(){
+    const q=game.qs[game.k], n=game.qs.length;
+    playEl.innerHTML = head()+
+      '<div class="qz-hud"><span>Pregunta <b>'+(game.k+1)+'</b>/'+n+'</span><span>Aciertos <b>'+game.ok+'</b></span><span>Racha <b>'+(game.streak?'🔥 '+game.streak:'0')+'</b></span>'+dots()+'</div>'+
+      '<p class="qz-q" id="qzQ">'+esc(q.q)+'</p>'+
+      '<ul class="qz-opts" role="list" aria-labelledby="qzQ">'+q.o.map((t,i)=>'<li><button type="button" class="qz-opt" data-i="'+i+'"><span class="l" aria-hidden="true">'+LET[i]+'</span><span class="t"><span class="sr-only">Opción '+LET[i]+': </span>'+esc(t)+'</span></button></li>').join('')+'</ul>'+
+      '<div class="qz-fbw" aria-live="polite"></div>'+
+      '<div class="qz-act"><span class="qz-kb">Atajos: teclas 1–'+q.o.length+' o A–'+LET[q.o.length-1]+' · Enter para avanzar</span></div>';
+  }
+  function answer(i){
+    const q=game.qs[game.k]; if(game.res.length>game.k) return;
+    const ok = i===q.a;
+    game.res.push(ok); if(ok){ game.ok++; game.streak++; game.best=Math.max(game.best,game.streak); } else game.streak=0;
+    playEl.querySelectorAll('.qz-opt').forEach((b,k)=>{ b.disabled=true; if(k===q.a) b.classList.add('right'); else if(k===i) b.classList.add('wrong'); else b.classList.add('dim'); if(k===i) b.setAttribute('aria-pressed','true'); });
+    const last = game.k===game.qs.length-1;
+    playEl.querySelector('.qz-fbw').innerHTML='<div class="qz-fb '+(ok?'ok':'ko')+'"><strong>'+(ok?'✔ Correcto':'✘ Incorrecto · la respuesta era '+LET[q.a]+': '+esc(q.o[q.a]))+'</strong>'+esc(q.e)+'</div>';
+    const hud = playEl.querySelector('.qz-hud'); if(hud) hud.outerHTML='<div class="qz-hud"><span>Pregunta <b>'+(game.k+1)+'</b>/'+game.qs.length+'</span><span>Aciertos <b>'+game.ok+'</b></span><span>Racha <b>'+(game.streak?'🔥 '+game.streak:'0')+'</b></span>'+dots()+'</div>';
+    const act = playEl.querySelector('.qz-act');
+    act.insertAdjacentHTML('afterbegin','<button type="button" class="qz-go" data-act="next">'+(last?'Ver resultado del caso →':'Siguiente pregunta →')+'</button>');
+    act.querySelector('[data-act="next"]').focus({ preventScroll:true });
+  }
+  function finish(){
+    const n=game.qs.length, p=game.ok/n, r=rank(p), s=byTitle[game.title], b=BANK[game.title];
+    if(!game.partial){
+      const prev=store[game.title];
+      store[game.title] = { best: Math.max(prev?prev.best:0, game.ok), total:n, last:game.ok, plays:(prev?prev.plays||0:0)+1, ts:Date.now() };
+      save(store); renderStats(); renderGrid(); syncHooks();
+    }
+    const missed = game.qs.filter((q,i)=>!game.res[i]);
+    playEl.innerHTML = head()+
+      '<div class="qz-end" aria-live="polite"><div class="qz-ring" style="--p:'+Math.round(p*100)+'"><div><b>'+game.ok+'/'+n+'</b><small>'+Math.round(p*100)+'%</small></div></div>'+
+      '<div><div class="qz-pt">Caso cerrado · rango obtenido</div><div class="qz-rank">'+r.i+' '+esc(r.t)+'</div><p class="qz-msg">'+esc(r.m)+(game.best>1?' Mejor racha: '+game.best+' seguidas.':'')+'</p></div></div>'+
+      (missed.length ? '<div class="qz-miss"><h5>Pistas para revisar</h5>'+missed.map(q=>'<div class="qz-mi"><b>'+esc(q.q)+'</b><span>✔ '+esc(q.o[q.a])+'</span></div>').join('')+'</div>' : '')+
+      '<div class="qz-act">'+
+        (missed.length?'<button type="button" class="qz-go" data-act="retry-miss">🎯 Repasar solo los errores ('+missed.length+')</button>':'')+
+        '<button type="button" class="qz-go'+(missed.length?' ghost':'')+'" data-act="retry">↻ Nuevo interrogatorio</button>'+
+        '<a class="qz-go ghost" href="'+esc(b.url)+'" target="_blank" rel="noopener">📄 Abrir la guía en Drive</a>'+
+        '<button type="button" class="qz-go ghost" data-act="close">Elegir otra materia</button>'+
+      '</div>';
+    game.missIdx = missed.map(q=>q.src);
+    const f=playEl.querySelector('.qz-act .qz-go'); if(f) f.focus({ preventScroll:true });
+  }
+  function close(){
+    const t = game && game.title; game=null; playEl.hidden=true; playEl.innerHTML='';
+    const card = t && gridEl.querySelector('.qz-card[data-t="'+(window.CSS&&CSS.escape?CSS.escape(t):t)+'"] .qz-go');
+    if(card) card.focus({ preventScroll:false }); else host.scrollIntoView({ behavior: reduced?'auto':'smooth', block:'start' });
+  }
+  playEl.addEventListener('click',e=>{
+    const o=e.target.closest('.qz-opt'); if(o && !o.disabled){ answer(+o.dataset.i); return; }
+    const a=e.target.closest('[data-act]'); if(!a) return;
+    const act=a.dataset.act;
+    if(act==='next'){ if(game.k<game.qs.length-1){ game.k++; renderQ(); const f=playEl.querySelector('.qz-opt'); if(f) f.focus({ preventScroll:true }); } else finish(); }
+    else if(act==='retry') start(game.title);
+    else if(act==='retry-miss') start(game.title, game.missIdx);
+    else if(act==='close') close();
+  });
+  playEl.addEventListener('keydown',e=>{
+    if(!game || e.altKey || e.ctrlKey || e.metaKey) return;
+    const q=game.qs[game.k]; const answered = game.res.length>game.k;
+    if(e.key==='Escape'){ e.stopPropagation(); close(); return; }
+    if(!answered && q){
+      let i=-1; if(/^[1-9]$/.test(e.key)) i=+e.key-1; else { const L=e.key.toUpperCase(); if(L.length===1) i=LET.indexOf(L); }
+      if(i>=0 && i<q.o.length){ e.preventDefault(); answer(i); }
+    } else if(answered && e.key==='Enter' && !e.target.closest('button,a')){ e.preventDefault(); const n=playEl.querySelector('[data-act="next"]'); if(n) n.click(); }
+  });
+
+  // ── integración con la ruta y las fichas ──
+  function syncHooks(){ document.dispatchEvent(new CustomEvent('mcf-quiz-update')); }
+  function open(title){
+    if(!byTitle[title]) return false;
+    start(title); return true;
+  }
+  function openPaq(id){
+    const g='Paquete '+id; const chip=host.querySelector('.qz-chip[data-g="'+g+'"]');
+    if(chip) chip.click();
+    host.scrollIntoView({ behavior: reduced?'auto':'smooth', block:'start' });
+    gridEl.querySelectorAll('.qz-card').forEach(c=>{ c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); });
+    const f=gridEl.querySelector('.qz-go'); if(f) setTimeout(()=>f.focus({ preventScroll:true }), reduced?0:450);
+  }
+  window.MCF_QUIZ_UI = {
+    has: t => !!byTitle[t],
+    hasPaq: id => cursadas.some(s=>s.paq===id),
+    open, openPaq,
+    score: t => store[t] || null
+  };
+
+  renderStats(); renderGrid();
+})();
+
+</script>
 <script>/* route3d.js */
 // Ruta del Investigador · motor 3D (three.js) — escena realista con relieve, río, bosques, edificios y carteles de fecha
 (function(){
@@ -2928,7 +4810,7 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
 
     // ───────── DOM ─────────
     host.innerHTML =
-      '<div class="r3-stage" tabindex="0" aria-roledescription="mapa interactivo" aria-label="Mapa 3D de la investigación: el detective sigue una pista por materia. Usá las flechas izquierda y derecha para recorrer las pistas y Enter para abrir la materia." aria-describedby="r3Help">'+
+      '<div class="r3-stage" tabindex="0" aria-roledescription="mapa interactivo" aria-label="Mapa 3D de la investigación: el detective sigue una pista por materia. Usá las flechas izquierda y derecha para recorrer las pistas, Enter para abrir la materia y R para repasarla con preguntas." aria-describedby="r3Help">'+
         '<canvas class="r3-canvas" aria-hidden="true"></canvas>'+
         '<div class="r3-sector" aria-hidden="true"><i></i>CASO MCF-UBA · EN INVESTIGACIÓN</div>'+
         '<div class="r3-sign" aria-hidden="true" hidden></div>'+
@@ -3724,15 +5606,19 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       else if(e.key==='Home'){ e.preventDefault(); select(0, true); }
       else if(e.key==='End'){ e.preventDefault(); select(N-1, true); }
       else if(e.key==='Enter'){ e.preventDefault(); openSel(base); }
+      else if(e.key==='r'||e.key==='R'){ const s=stations[base]; if(s && quizBtn(s,base)){ e.preventDefault(); quizSel(base); } }
     });
     host.querySelectorAll('.r3-btn').forEach(b=>b.addEventListener('click', ()=>{
       const a=b.dataset.a, base=selIdx>=0?selIdx:heroIdx;
       if(a==='prev') select(base-1, true); else if(a==='next') select(base+1, true); else { select(heroIdx, true); }
     }));
     track.addEventListener('click', e=>{ const b=e.target.closest('.r3-dot'); if(b) select(+b.dataset.i, true); });
-    signEl.addEventListener('click', e=>{ const b=e.target.closest('[data-open]'); if(b){ openSel(+b.dataset.open); } });
+    signEl.addEventListener('click', e=>{ const q=e.target.closest('[data-quiz]'); if(q){ quizSel(+q.dataset.quiz); return; } const b=e.target.closest('[data-open]'); if(b){ openSel(+b.dataset.open); } });
+    document.addEventListener('mcf-quiz-update', ()=>{ signFor=-2; dirty=true; });
 
     // ───────── cartel indicador ─────────
+    function quizBtn(s,i){ const Q=window.MCF_QUIZ_UI; if(!Q||s.status==='next') return ''; const ok = s.paqId ? Q.hasPaq(s.paqId) : (s.open&&s.open.title&&Q.has(s.open.title)); if(!ok) return ''; const sc = !s.paqId && Q.score(s.open.title); return '<button type="button" class="r3-open r3-quiz" data-quiz="'+i+'" tabindex="-1">🕵️ '+(s.paqId?'Repasar materias del paquete':(sc?'Repasar · mejor '+sc.best+'/'+sc.total:'Repasar contenidos'))+'</button>'; }
+    function quizSel(i){ const s=stations[i], Q=window.MCF_QUIZ_UI; if(!Q) return; if(s.paqId) Q.openPaq(s.paqId); else Q.open(s.open.title); }
     let signFor = -2;
     function signHTML(i){
       const s=stations[i]; const dd=Math.round((s.min-TODAY)/864e5);
@@ -3744,7 +5630,7 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
           : '<span class="r3-sd"><b>Cursada</b> desde el '+esc(fCorta(s.min))+'</span>';
       const sub = s.subs && s.subs.length ? '<span class="r3-subs">'+s.subs.map(esc).join(' · ')+'</span>' : '';
       return '<div class="r3-sign-in '+s.status+'"><small>PISTA '+(i+1)+' · '+tag+'</small><strong>'+esc(s.title||s.short)+'</strong>'+(s.clue?'<span class="r3-clue">🔎 '+esc(s.clue)+'</span>':'')+sub+'<span class="r3-when">'+when+'</span>'+
-        '<button type="button" class="r3-open" data-open="'+i+'" tabindex="-1">'+(s.open&&s.open.title?'Ver materia':'Ver materias del paquete')+' →</button></div>';
+        '<button type="button" class="r3-open" data-open="'+i+'" tabindex="-1">'+(s.open&&s.open.title?'Ver materia':'Ver materias del paquete')+' →</button>'+quizBtn(s,i)+'</div>';
     }
     const v3 = new THREE.Vector3();
     function placeSign(){
@@ -3919,11 +5805,13 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
   const MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   const DIA3=['dom','lun','mar','mié','jue','vie','sáb'];
   function fechaC(d){ return DIA3[d.getDay()]+' '+d.getDate()+' '+MES3[d.getMonth()]+' '+d.getFullYear(); }
+  function rlQuiz(s,i){ const Q=window.MCF_QUIZ_UI; if(!Q||s.status==='next') return ''; const ok = s.paqId ? Q.hasPaq(s.paqId) : (s.open&&s.open.title&&Q.has(s.open.title)); return ok ? '<button type="button" class="rl-quiz" data-q="'+i+'" aria-label="Repasar '+esc(s.short)+'">🕵️ Repasar</button>' : ''; }
+  listaEl.addEventListener('click', e=>{ const b=e.target.closest('.rl-quiz'); if(!b) return; const s=stations[+b.dataset.q], Q=window.MCF_QUIZ_UI; if(!Q) return; if(s.paqId) Q.openPaq(s.paqId); else Q.open(s.open.title); });
   function renderLista(){
     listaEl.innerHTML = '<ol class="rl-ol">'+stations.map((s,i)=>{
       const tag = s.status==='done' ? '✓ Resuelta' : s.status==='now' ? '● En curso' : '○ Próxima';
       const when = (s.status==='next'?'Comienza ':'Inició ')+fechaC(s.min);
-      return '<li class="rl-item '+s.status+'"'+(s.status==='now'?' aria-current="step"':'')+'><span class="rl-lv" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="rl-status">'+tag+'</span><span class="rl-name">'+esc(s.short)+'</span><span class="rl-date">'+when+'</span></li>';
+      return '<li class="rl-item '+s.status+'"'+(s.status==='now'?' aria-current="step"':'')+'><span class="rl-lv" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><span class="rl-status">'+tag+'</span><span class="rl-name">'+esc(s.short)+'</span><span class="rl-date">'+when+'</span>'+rlQuiz(s,i)+'</li>';
     }).join('')+'</ol>';
   }
 
