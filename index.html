@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#070b14" />
 <title>Maestría en Ciencias Forenses · UBA | Posgrado Interdisciplinario</title>
 <meta name="description" content="Maestría Interdisciplinaria en Ciencias Forenses de la UBA: programa completo, cronograma 2026–2027, materias obligatorias y específicas, docentes y materiales de cursada." />
@@ -798,8 +798,78 @@ main:focus{outline:none}
   .vtab,.dbtn,.cap-reset,.mprog-btn,.wk-chip,.wk-name{min-height:44px}
   .uo-links a{min-height:40px;display:inline-flex;align-items:center}
   .foot-cols a{display:inline-block;padding:8px 0}
+  .scrollcue{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
   .tkpause{width:38px;height:38px}
 }
+</style>
+<style id="responsive-2026-12">
+/* ── Ajuste de dimensiones para cualquier dispositivo ── */
+:root{--gut:28px}
+.wrap,.nav-in{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.backtop{margin-bottom:env(safe-area-inset-bottom)}
+body.map-in-view .backtop{opacity:0!important;pointer-events:none!important;transform:translateY(12px)}
+/* texto mínimo legible: ninguna etiqueta por debajo de 11 px */
+.bsub,.tkt,.lockup-cap,.hstat span,.hud-k,span.area,.cml,.bchip,.tl-area,.tl-pnote,.wk-n,.wk-tag,.wk-pick,.cap-id,.fcol h5,.uo-links a,.badge3d figcaption,.r3-sector,.r3-sign-in small{font-size:11px!important}
+/* objetivos de al menos 24 px también con mouse (WCAG 2.2 · 2.5.8) */
+.uba-txt small{font-size:11px!important}
+.wk-name{min-height:28px;display:inline-flex;align-items:center}
+.cap-link{min-height:28px;display:inline-flex;align-items:center}
+.foot-cols a{min-height:28px;display:inline-flex;align-items:center}
+@media(min-width:921px){.nav-links a{padding-top:6px;padding-bottom:6px}}
+/* grillas y formularios que nunca fuerzan un ancho mayor a la pantalla */
+.cap-wrap{grid-template-columns:280px minmax(0,1fr)}
+@media(max-width:900px){.cap-wrap{grid-template-columns:minmax(0,1fr)}}
+.cap-wrap>*,.grid>*,.finder-row>*{min-width:0}
+input,select,textarea{max-width:100%;min-width:0}
+.cap-card{min-width:0}
+.cap-card-top,.cap-badges{flex-wrap:wrap;min-width:0}
+.cap-price,.cap-mod{white-space:normal;max-width:100%}
+.cap-meta-item,.cap-det,.cap-inst,.cap-title,.cap-link,.mdoc a,.desc{overflow-wrap:anywhere}
+.cap-chart-wrap{min-width:0}.cap-chart-wrap canvas{max-width:100%!important;height:auto}
+.admis h2{font-size:clamp(1.45rem,7.2vw,3.5rem);overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3{overflow-wrap:break-word}
+/* menú móvil: si la pantalla es baja, se desplaza en lugar de cortarse */
+.nav-links.open{max-height:calc(100svh - var(--nav-h));overflow-y:auto;overscroll-behavior:contain}
+/* celulares angostos */
+@media(max-width:420px){
+  :root{--gut:16px}
+  .r3-sign{width:calc(100% - 16px)}
+  .r3-sign-in strong{font-size:13.5px}
+}
+/* pantallas táctiles: zonas de toque de 44–48 px */
+@media(pointer:coarse){
+  .nav-toggle{width:48px;height:48px}
+  .brand{min-height:48px}
+  .tkpause{width:40px;height:40px}
+  .tkpause::after{content:"";position:absolute;inset:-6px}
+  .uo-links a{min-height:44px}
+  .card-drive{min-height:48px}
+  .cap-search,.cap-sidebar select,.finder-row input{min-height:48px;font-size:16px!important}
+  .cap-link{display:inline-flex;align-items:center;min-height:44px}
+  .foot-cols a{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  .modal .close{width:48px;height:48px}
+  .r3-dot{width:44px;height:44px}
+  .r3-open{min-height:44px}
+  .r3-btn{height:48px;min-width:48px}
+  .wk-name,.wk-chip,.vtab,.dbtn,.cap-reset{min-height:44px}
+  .nav-links a{min-width:44px;justify-content:center}
+}
+/* celular en horizontal (pantallas bajas): encabezado compacto y mapa a la altura disponible */
+@media(orientation:landscape) and (max-height:520px){
+  :root{--nav-h:52px}
+  .nav-in{padding-top:2px;padding-bottom:2px}
+  .ticker{position:absolute}
+  [id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
+  .tl-month{top:var(--nav-h)}
+  .cap-sidebar{position:static}
+  .r3-stage{height:calc(100svh - var(--nav-h) - 16px);min-height:270px}
+  .r3-hint{display:none}
+  .r3-sign{width:min(300px,46%)}
+  .modal{max-height:calc(100svh - 20px)}
+}
+/* monitores 2K / 4K: se escala toda la interfaz para que no quede diminuta */
+@media(min-width:2200px){html{zoom:1.3}}
+@media(min-width:3000px){html{zoom:1.75}}
 </style>
 </head>
 <body>
@@ -1152,7 +1222,7 @@ main:focus{outline:none}
 
 <footer>
   <div class="wrap">
-    <p class="editorial-note"><strong>Política editorial:</strong> los contenidos se verifican contra el programa oficial y el cronograma 2026–2027 de la Facultad de Psicología (UBA) y se actualizan cada vez que la coordinación académica publica cambios de fechas, docentes o materiales. Última revisión editorial: 28/07/2026.</p>
+    <p class="editorial-note"><strong>Política editorial:</strong> los contenidos se verifican contra el programa oficial y el cronograma 2026–2027 de la Facultad de Psicología (UBA) y se actualizan cada vez que la coordinación académica publica cambios de fechas, docentes o materiales. Última revisión editorial: 11/12/2026.</p>
     <div class="foot-in">
       <a class="brand" href="#top" aria-label="Volver al inicio de la página"><svg class="emblem" aria-hidden="true"><use href="#em-fp"></use></svg></a>
       <div class="foot-cols">
@@ -1380,7 +1450,7 @@ window.MCF = { DIAS, PAQUETES, OBLIGATORIAS, TESIS, ESPECIFICAS, TICKER };
 </script>
 <script>/* drive.js */
 // Materiales de Drive · Maestría Interdisciplinaria en Ciencias Forenses UBA
-// Actualizado: 26/09/2026 — Fuente: Drive roquecantero26@gmail.com
+// Actualizado: 11/12/2026 — Fuente: Drive roquecantero26@gmail.com · enlaces verificados uno por uno
 // kind: pdf | doc | folder | zip
 
 const F  = id => "https://drive.google.com/drive/folders/" + id;
@@ -1388,6 +1458,19 @@ const FL = id => "https://drive.google.com/file/d/" + id + "/view";
 const DC = id => "https://docs.google.com/document/d/" + id + "/edit";
 
 const MCF_DRIVE = {
+
+  // ─── 8. INTRODUCCIÓN A LA TANATOLOGÍA GENERAL ────────────────────────
+  "Introducción a la Tanatología General": {
+    folder: F("1CKS9tNiDDNBaTBsaLoW4CbgKJcXnHB6y"),
+    files: [
+      { t: "📁 Clase 1 — Carpeta completa", u: F("1sXl50Eoeij6O-hdhUcNge0g5W0f08CeW"), k: "folder" },
+      { t: "📁 Clase 2 — Carpeta completa", u: F("11jT30w9k1GglX7oarXkUclqeQXn6hDFP"), k: "folder" },
+      { t: "📁 Clase 3 — Carpeta completa", u: F("102sJNOmzFDwQcwYjuIfPGkyHv9VHULg4"), k: "folder" },
+      { t: "📁 Clase 4 — Carpeta completa", u: F("1kCPGiBx7mAZWGmZXj_hFeWwQoyDBe6zt"), k: "folder" },
+      { t: "📁 Clase 5 — Carpeta completa", u: F("1kh2SGmrf3FNmGuhHDgdrAt4bf0ZMyvvj"), k: "folder" },
+      { t: "📁 Clase 6 — Carpeta completa", u: F("1cC6bts8ZL94y77-9UPKyqYj-ZQA6_ltv"), k: "folder" }
+    ]
+  },
 
   // ─── 7. INTRODUCCIÓN A LA MEDICINA LEGAL ─────────────────────────────
   "Introducción a la Medicina Legal": {
@@ -1471,7 +1554,6 @@ const MCF_DRIVE = {
     files: [
       { t: "MF1602 · Documento de Estudio Mejorado", u: DC("19ctn9wcZB81wLc4bz3WPFSWZdaeB1QtE9vVJUIQJQls"), k: "doc" },
       { t: "MF1602 · Guía de Estudio 15 días", u: FL("1UT3OfLbczT1vFuaa82b-18PSwHcVBnMO"), k: "pdf" },
-      { t: "Grabaciones de las clases", u: F("1IbfGr_7e2Y8u9OC6VCYz8AD7jlq0SRXs"), k: "folder" },
       { t: "Clase 30/4 · Derechos Colectivos · Pericia Civil", u: DC("1pWptNl_9cv0LIKXwzEYmXk8RuIEX1FahWrEqHEUUB7A"), k: "doc" },
       { t: "Notas última clase · MF1602", u: DC("1L5MwEoJA3gA40vOdBU7DzMTTJxeORxtVVoezz9b--fU"), k: "doc" },
       { t: "Resumen · Fuentes del Derecho", u: FL("19__yUFFTa4aAgyqOfp4kDZ2eHEalAClR"), k: "doc" },
@@ -1595,12 +1677,10 @@ const MCF_DRIVE = {
       { t: "📁 Clase 1 — Carpeta completa", u: F("1mVdRRd-LOcNWOn8-_n_vscL6CWR-Er_7"), k: "folder" },
       { t: "📁 Clase 2 — Carpeta completa", u: F("1wzgr_gMHLBHPanJX2V749s843IXW0YB7"), k: "folder" },
       { t: "📁 Clase 3 — Carpeta completa", u: F("1mALPODfCWJSkSVdmdMtLG7PI3cpbNnOA"), k: "folder" },
-      { t: "🎬 Clase 3 · Video de clase (MP4)", u: FL("1I05eiq3nrLhXlpVvHEJkMUyw2BcUa26X"), k: "doc" },
       { t: "📊 Clase 3 · Presentación (PPTX)", u: FL("1PV8WebEE4yJcc-IQ06bSSQP4GkCS1kG9"), k: "doc" },
       { t: "📄 Clase 3 · Guía de Estudio (DOCX)", u: FL("13fX0InRjog-Cb-hRQJccYwII3a2oprjl"), k: "doc" },
-      { t: "📝 Clase 3 · Guía de Estudio Claude MF1605 (DOCX)", u: FL("1HVMyFFlgEprS5B2DvbMXxME6Zb4FJb7w"), k: "doc" },
+      { t: "📝 Clase 3 · Guía de Estudio Claude MF1605 (DOCX)", u: FL("1yQD3HOqFcZNzgqRkbhYOJM2uebuMcKDf"), k: "doc" },
       { t: "📁 Clase 4 — Carpeta completa", u: F("1MN8JJDS2-BIMa4cV_2zzdIWGbR7J0cfc"), k: "folder" },
-      { t: "🎬 Clase 4 · Video de clase (MP4)", u: FL("13_j7dy4qAGuGfJHH8qRf_YQNdUU55gFG"), k: "doc" },
       // Bibliografía
       { t: "📦 Bibliografía · Dra. Silvina Kiss (ZIP)", u: FL("1Io29hSugeNy6-caqmLCUgO1k8V1moZo-"), k: "zip" },
       { t: "📦 Bibliografía · Lic. Bettina Esteban (ZIP)", u: FL("1QEm4qdgU1PaRoMK9iBbOnZsZYOmvRbEm"), k: "zip" },
@@ -1654,10 +1734,8 @@ const MCF_DRIVE = {
       { t: "📁 Informática — Carpeta completa", u: F("1X4CsAg0hmSEBK3YhdaBDK-fa2YrolZTZ"), k: "folder" },
       { t: "📁 Clase 3 — Carpeta completa", u: F("1IOxUdbWdsMaI0UbKdCQzXByHDuKfDMIP"), k: "folder" },
       { t: "📄 Clase 3 · Apuntes (DOCX)", u: FL("1qprd8PWundSs0Uj9qDrhAARXuThpi4LC"), k: "doc" },
-      { t: "🎬 Clase 3 · Video — Carpeta", u: F("1y6lIybG81m9w-KoUr4CJupYym7s29fIK"), k: "folder" },
       { t: "📁 Clase 4 — Carpeta completa", u: F("16bxQcOrcMJf0IiXvYIR1bGrfko00gRh_"), k: "folder" },
       { t: "📄 Clase 4 · Apuntes (DOCX)", u: FL("16RIFs2_0LBVh4oIPEopVU2-a_F6vYaUN"), k: "doc" },
-      { t: "🎬 Clase 4 · Video — Carpeta", u: F("1zwvmXgNuVRxoqphlXLKAQ4Q4bVQaauRe"), k: "folder" }
     ]
   },
 
@@ -2158,12 +2236,17 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'});};
     const seen=new Set();
     const exams=[...OBLIGATORIAS,...ESPECIFICAS,...ESPECIFICAS.filter(s=>s.examen2).map(s=>({title:s.title+' (2ª oferta)',examen:s.examen2,recup:s.recup2}))].filter(s=>s.examen)
-      .filter(s=>{const p=s.examen.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])>=hoy;})
-      .sort((a,b)=>a.examen<b.examen?-1:1)
+      // se anuncia mientras falte el examen o, si ya pasó, mientras falte el recuperatorio
+      .map(s=>{const d=iso=>{const p=iso.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+        const exOk=d(s.examen)>=hoy, reOk=!!s.recup && d(s.recup)>=hoy;
+        return (exOk||reOk) ? Object.assign({},s,{_soloRecup:!exOk, _key:exOk?s.examen:s.recup}) : null;})
+      .filter(Boolean)
+      .sort((a,b)=>a._key<b._key?-1:1)
       .filter(s=>{const k=s.title+s.examen; if(seen.has(k))return false; seen.add(k); return true;})
       .slice(0,6)
-      .map(s=>({tag:'EXAMEN', exam:true,
-        txt:s.title+' — '+fmt(s.examen)+(s.recup?' · recuperatorio '+fmt(s.recup):'')}));
+      .map(s=>s._soloRecup
+        ? ({tag:'RECUPERATORIO', exam:true, txt:s.title+' — '+fmt(s.recup)})
+        : ({tag:'EXAMEN', exam:true, txt:s.title+' — '+fmt(s.examen)+(s.recup?' · recuperatorio '+fmt(s.recup):'')}));
     const ITEMS=[...exams,...TICKER];
     const one = ITEMS.map(t=>'<span class="tkitem'+(t.exam?' tkexam':'')+'"><span class="tkt">'+esc(t.tag)+'</span>'+esc(t.txt)+'</span><span class="tksep">◆</span>').join('');
     track.innerHTML = one + one; // duplicate for seamless loop
@@ -2876,29 +2959,46 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
     }
 
     // ───────── renderer ─────────
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowPower, powerPreference:'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, lowPower?1.25:1.75));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference:'high-performance' });
+    const cssZoom = parseFloat(getComputedStyle(document.documentElement).zoom)||1; // monitores 2K/4K escalados
+    renderer.setPixelRatio(Math.min((window.devicePixelRatio||1)*cssZoom, lowPower?1.25:2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.14;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    const FOG = new THREE.Color('#b59484');
-    scene.fog = new THREE.Fog(FOG, 90, 300);
+    const FOG = new THREE.Color('#c79f8a');
+    scene.fog = new THREE.Fog(FOG, 110, 340);
 
     // ───────── cielo de atardecer ─────────
     const SUN = new THREE.Vector3(-0.78, 0.3, 0.55).normalize();
     const SUN_SKY = new THREE.Vector3(-0.85, 0.07, -0.52).normalize(); // resplandor del ocaso visible en el horizonte
     const skyMat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite:false, fog:false,
-      uniforms:{ top:{value:new THREE.Color('#13213f')}, mid:{value:new THREE.Color('#4b5f8c')}, hor:{value:new THREE.Color('#f1a46f')}, bot:{value:new THREE.Color('#3a3036')}, sunDir:{value:SUN_SKY}, sunCol:{value:new THREE.Color('#ffd6a0')} },
+      uniforms:{ top:{value:new THREE.Color('#162a55')}, mid:{value:new THREE.Color('#5a6fa6')}, hor:{value:new THREE.Color('#ffae72')}, bot:{value:new THREE.Color('#3a3036')}, sunDir:{value:SUN_SKY}, sunCol:{value:new THREE.Color('#ffd6a0')} },
       vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
       fragmentShader:'uniform vec3 top,mid,hor,bot,sunDir,sunCol; varying vec3 vP; void main(){ vec3 d=normalize(vP); float h=d.y; vec3 c=mix(hor,mid,smoothstep(0.0,0.22,h)); c=mix(c,top,smoothstep(0.22,0.75,h)); c=mix(c,bot,smoothstep(0.0,-0.12,h)); float s=max(dot(d,sunDir),0.0); c+=sunCol*(pow(s,600.0)*2.2+pow(s,24.0)*0.35+pow(s,4.0)*0.12); gl_FragColor=vec4(c,1.0); }'
     });
     const sky = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), skyMat);
     scene.add(sky);
+    {
+      const cloudTex = canvasTex(THREE, 256, 128, (g,w,h)=>{
+        for(let k=0;k<26;k++){ const x=w*(0.12+Math.random()*0.76), y=h*(0.45+Math.random()*0.25), r=h*(0.16+Math.random()*0.26);
+          const gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,'rgba(255,255,255,.55)'); gr.addColorStop(0.6,'rgba(255,255,255,.18)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+          g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,6.3); g.fill(); }
+      });
+      const cr = rng(77);
+      const tints = ['#ffd2b8','#ffc4a6','#f7b7c4','#ffe2c8','#e8c6d8'];
+      for(let k=0;k<12;k++){
+        const m = new THREE.SpriteMaterial({ map:cloudTex, color:tints[k%tints.length], transparent:true, opacity:0.55+cr()*0.3, depthWrite:false, fog:false });
+        const sp = new THREE.Sprite(m); const sc=60+cr()*70;
+        sp.scale.set(sc, sc*(0.22+cr()*0.08), 1);
+        sp.position.set(-120+cr()*480, 62+cr()*55, -330-cr()*120);
+        sp.userData.dyn = true; scene.add(sp);
+      }
+    }
     // entorno para reflejos (agua, vidrio, autos)
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16), skyMat));
@@ -2906,8 +3006,8 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
     scene.environment = envRT.texture;
 
     // ───────── luces ─────────
-    const hemi = new THREE.HemisphereLight('#a9bde3', '#5a4632', 1.05); scene.add(hemi);
-    const sun = new THREE.DirectionalLight('#ffc994', 3.3);
+    const hemi = new THREE.HemisphereLight('#bccdf2', '#6b5236', 1.15); scene.add(hemi);
+    const sun = new THREE.DirectionalLight('#ffc58a', 3.4);
     renderer.shadowMap.autoUpdate = false;
     sun.castShadow = true;
     sun.shadow.mapSize.set(lowPower?1024:2048, lowPower?1024:2048);
@@ -2976,12 +3076,13 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
     tg.computeVertexNormals();
     const tn = tg.attributes.normal;
     const cols = new Float32Array(tp.count*3);
-    const cGrass=new THREE.Color('#4b5a2a'), cSteppe=new THREE.Color('#8b7d4c'), cDirt=new THREE.Color('#6b5a43'),
+    const cGrass=new THREE.Color('#4f6e2b'), cSteppe=new THREE.Color('#a08a4c'), cDirt=new THREE.Color('#735f45'), cMeadow=new THREE.Color('#6f9334'),
           cRock=new THREE.Color('#5d5a57'), cSnow=new THREE.Color('#e9eef5'), cMud=new THREE.Color('#3b3326'), cTmp=new THREE.Color();
     for(let k=0;k<tp.count;k++){
       const x=tp.getX(k), y=tp.getY(k), z=tp.getZ(k), ny=tn.getY(k);
       const n1=fbm(x*0.05+11, z*0.05-4, 3);
       cTmp.copy(cGrass).lerp(cSteppe, smooth(0.42,0.62,n1));
+      cTmp.lerp(cMeadow, (1-smooth(3,14,Math.abs(x-riverX(z))))*0.75 + smooth(0.6,0.75,fbm(x*0.03+40,z*0.03,3))*0.45);
       const dz=Math.abs(z-roadZ(x)); cTmp.lerp(cDirt, (1-smooth(1.8,3.6,dz))*0.6);
       cTmp.lerp(cRock, smooth(0.86, 0.62, ny));
       cTmp.lerp(cRock, smooth(8, 16, y)*0.8);
@@ -3001,12 +3102,19 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
     scene.add(terrain);
 
     // ───────── agua ─────────
+    let waterNormal = null;
     {
       const wz0=bridgeZ-46, wD=Z1-wz0; const g=new THREE.PlaneGeometry(9, wD, 1, 110); g.rotateX(-Math.PI/2); g.translate(0,-0.9, wz0+wD/2);
       const p=g.attributes.position;
       for(let k=0;k<p.count;k++){ const z=p.getZ(k); p.setX(k, p.getX(k)+riverX(z)); }
       g.computeVertexNormals();
-      const water = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color:'#1f3f50', roughness:0.06, metalness:0.15, envMapIntensity:1.3 }));
+      const wn = canvasTex(THREE, 128, 128, (c,w,h)=>{ const id=c.createImageData(w,h);
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const a=vnoise(x*0.11,y*0.11)+vnoise(x*0.27+5,y*0.27)*0.5, b=vnoise(x*0.11+9,y*0.11+3)+vnoise(x*0.27,y*0.27+7)*0.5; const o=(y*w+x)*4;
+          id.data[o]=128+(a-0.75)*150|0; id.data[o+1]=128+(b-0.75)*150|0; id.data[o+2]=255; id.data[o+3]=255; }
+        c.putImageData(id,0,0); }, false);
+      wn.wrapS=wn.wrapT=THREE.RepeatWrapping; wn.repeat.set(2, wD/6);
+      waterNormal = wn;
+      const water = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color:'#1f5f78', roughness:0.22, metalness:0.05, envMapIntensity:0.9, normalMap:wn, normalScale:new THREE.Vector2(0.18,0.18) }));
       water.receiveShadow = true;
       scene.add(water);
     }
@@ -3102,7 +3210,7 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
     };
     const box = (w,h,d,mat,x,y,z,parent)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; (parent||scene).add(m); return m; };
     const cyl = (rt,rb,h,mat,x,y,z,parent,seg)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||16), mat); m.position.set(x,y,z); m.castShadow=true; m.receiveShadow=true; (parent||scene).add(m); return m; };
-    const sph = (r,mat,x,y,z,parent)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12), mat); m.position.set(x,y,z); m.castShadow=true; (parent||scene).add(m); return m; };
+    const sph = (r,mat,x,y,z,parent)=>{ const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18), mat); m.position.set(x,y,z); m.castShadow=true; (parent||scene).add(m); return m; };
     const texMat = (tex, extra)=> new THREE.MeshStandardMaterial(Object.assign({ map:tex, roughness:0.85 }, extra||{}));
     function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
     function mergeGeos(list){
@@ -3152,16 +3260,16 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       const skin=o.dark?M.skin2:M.skin;
       if(o.seated){
         box(0.36,0.14,0.42,pants,0,0.53,0.12,p); box(0.13,0.48,0.13,pants,-0.1,0.24,0.32,p); box(0.13,0.48,0.13,pants,0.1,0.24,0.32,p);
-        const t=cyl(0.17,0.2,0.62,shirt,0,0.92,-0.02,p,12); void t;
+        const t=cyl(0.17,0.2,0.62,shirt,0,0.92,-0.02,p,22); void t;
       } else {
         box(0.14,0.8,0.15,pants,-0.1,0.4,0,p); box(0.14,0.8,0.15,pants,0.1,0.4,0,p);
-        cyl(0.18,0.21,0.66,shirt,0,1.12,0,p,12);
+        cyl(0.18,0.21,0.66,shirt,0,1.12,0,p,22);
       }
       const yb = o.seated?0.92:1.12;
       const arm1=box(0.11,0.55,0.12,shirt,-0.26,yb-0.02,0.04,p), arm2=box(0.11,0.55,0.12,shirt,0.26,yb-0.02,0.04,p);
       if(o.seated){ arm1.rotation.x=-0.9; arm2.rotation.x=-0.9; arm1.position.z=0.2; arm2.position.z=0.2; arm1.position.y=yb-0.08; arm2.position.y=yb-0.08; }
       sph(0.15,skin,0,yb+0.5,0,p);
-      const hair=new THREE.Mesh(new THREE.SphereGeometry(0.155,16,10,0,Math.PI*2,0,Math.PI*0.55), o.hairMat||M.hair); hair.position.set(0,yb+0.52,-0.01); hair.castShadow=true; p.add(hair);
+      const hair=new THREE.Mesh(new THREE.SphereGeometry(0.155,24,14,0,Math.PI*2,0,Math.PI*0.55), o.hairMat||M.hair); hair.position.set(0,yb+0.52,-0.01); hair.castShadow=true; p.add(hair);
       if(o.blanket){ const b=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.95,14,1,true), new THREE.MeshStandardMaterial({ color:'#d86a2a', roughness:0.95, side:THREE.DoubleSide })); b.position.set(0,yb-0.05,0); b.castShadow=true; p.add(b); }
       if(o.talk){ const sp=new THREE.Sprite(bubbleMat); sp.scale.set(0.75,0.56,1); sp.position.set(0.35,yb+1.0,0); sp.userData.dyn=true; p.add(sp); }
       return p;
@@ -3381,23 +3489,67 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
         (R()<0.55?cones:blobs).push(item);
       }
       const dummy=new THREE.Object3D();
-      const trunkMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09,0.14,1.4,6), M.wood, trunks.length);
+      const trunkMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08,0.15,1.4,9), M.wood, trunks.length);
       trunks.forEach((t,k)=>{ dummy.position.set(t.x,t.y+0.7*t.s,t.z); dummy.rotation.set(0,t.r,0); dummy.scale.setScalar(t.s); dummy.updateMatrix(); trunkMesh.setMatrixAt(k,dummy.matrix); });
       trunkMesh.castShadow=true; scene.add(trunkMesh);
-      const coneGeo=mergeGeos([ [new THREE.ConeGeometry(1.0,1.9,10,2),1.7], [new THREE.ConeGeometry(0.8,1.7,10,2),2.6], [new THREE.ConeGeometry(0.55,1.4,10,2),3.4], [new THREE.ConeGeometry(0.3,1.0,8,1),4.0] ]);
-      const blobGeo=new THREE.IcosahedronGeometry(1.2, lowPower?1:2); blobGeo.translate(0,2.4,0);
-      { const p=blobGeo.attributes.position; for(let k=0;k<p.count;k++){ const x=p.getX(k), y=p.getY(k)-2.4, z=p.getZ(k); const f=0.82+vnoise(x*1.7+3,z*1.7+y*1.3)*0.38; p.setXYZ(k,x*f,y*f*0.9+2.4,z*f); } blobGeo.computeVertexNormals(); }
-      const leafMat=new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:0.88 });
+      // conífera: silueta torneada en capas, sombreado suave y degradé de luz de la base a la punta
+      const tierProfile=[]; const tiers=[[1.05,1.2],[0.85,2.1],[0.62,2.95],[0.38,3.65]];
+      tierProfile.push(new THREE.Vector2(0.001,1.05));
+      tiers.forEach(([r,y],k)=>{ tierProfile.push(new THREE.Vector2(r,y)); tierProfile.push(new THREE.Vector2(r*0.42,y+0.18)); });
+      tierProfile.push(new THREE.Vector2(0.001,4.35));
+      const coneGeo=new THREE.LatheGeometry(tierProfile, lowPower?10:16);
+      { const p=coneGeo.attributes.position; for(let k=0;k<p.count;k++){ const x=p.getX(k),y=p.getY(k),z=p.getZ(k); const f=0.9+vnoise(x*2.1+y*1.3,z*2.1)*0.22; p.setX(k,x*f); p.setZ(k,z*f); } coneGeo.computeVertexNormals(); }
+      // copa frondosa: esfera deformada en lóbulos (sin facetas)
+      const blobGeo=new THREE.SphereGeometry(1.2, lowPower?14:22, lowPower?10:16); blobGeo.translate(0,2.4,0);
+      { const p=blobGeo.attributes.position; for(let k=0;k<p.count;k++){ const x=p.getX(k), y=p.getY(k)-2.4, z=p.getZ(k); const f=0.8+vnoise(x*1.6+3,z*1.6+y*1.2)*0.32+vnoise(x*3.5,z*3.5+y*3)*0.1; p.setXYZ(k,x*f,y*f*0.88+2.4,z*f); } blobGeo.computeVertexNormals(); }
+      const shade=(geo,y0,y1)=>{ const p=geo.attributes.position, col=new Float32Array(p.count*3); for(let k=0;k<p.count;k++){ const t=clamp((p.getY(k)-y0)/(y1-y0),0,1); const v=0.55+t*0.6; col[k*3]=v; col[k*3+1]=v; col[k*3+2]=v*0.97; } geo.setAttribute('color',new THREE.BufferAttribute(col,3)); };
+      shade(coneGeo,1.0,4.3); shade(blobGeo,1.3,3.5);
+      const leafMat=new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:0.82, vertexColors:true });
       const c=new THREE.Color();
       const mk=(geo,list,palette)=>{ const m=new THREE.InstancedMesh(geo,leafMat,list.length);
-        list.forEach((t,k)=>{ dummy.position.set(t.x,t.y,t.z); dummy.rotation.set(0,t.r,0); dummy.scale.set(t.s,t.s*(0.85+hash(k,5)*0.35),t.s); dummy.updateMatrix(); m.setMatrixAt(k,dummy.matrix); c.set(palette[k%palette.length]).multiplyScalar(0.85+hash(k,9)*0.3); m.setColorAt(k,c); });
+        list.forEach((t,k)=>{ dummy.position.set(t.x,t.y,t.z); dummy.rotation.set(0,t.r,0); dummy.scale.set(t.s,t.s*(0.85+hash(k,5)*0.35),t.s); dummy.updateMatrix(); m.setMatrixAt(k,dummy.matrix); c.set(palette[k%palette.length]).multiplyScalar(0.9+hash(k,9)*0.28); m.setColorAt(k,c); });
         m.castShadow=true; m.receiveShadow=true; scene.add(m); };
-      mk(coneGeo, cones, ['#2f4a2c','#294232','#3a5530','#24392a']);
-      mk(blobGeo, blobs, ['#4f6a2e','#5b7333','#7a7a35','#8a6a2e','#466127']);
+      mk(coneGeo, cones, ['#2f6a3a','#26573d','#3e7a35','#1f5a42','#346b2c']);
+      mk(blobGeo, blobs, ['#6a9a2e','#84b03a','#5a8a2a','#d07a2a','#e0aa3a','#b8482a','#98b83c','#c9612a']);
+      // pastizales a lo largo del sendero y en las praderas
+      {
+        const blades=[]; for(let k=0;k<(lowPower?8:11);k++){ const hh=0.24+hash(k,2)*0.22; const b=new THREE.ConeGeometry(0.045,hh,3,1); b.translate(0,hh/2,0); b.rotateZ((hash(k,4)-0.5)*0.9); b.rotateY(k*0.57); b.translate((hash(k,6)-0.5)*0.26,0,(hash(k,8)-0.5)*0.26); blades.push([b,0]); }
+        const tuftGeo=mergeGeos(blades);
+        const nT = lowPower?1200:3800, tufts=[];
+        for(let k=0;k<nT*5 && tufts.length<nT;k++){
+          const x=lerp(X0+6,X1-6,R()), z=lerp(-60,40,R()); const rel=z-roadZ(x);
+          if(Math.abs(rel)<1.6 || Math.abs(rel)>(R()<0.7?9:30)) continue;
+          if(Math.abs(x-riverX(z))<4.4) continue; if(bPos.some(b=>Math.hypot(b.p.x-x,b.p.z-z)<3.9)) continue;
+          const h=heightAt(x,z); if(h>8||h<-0.5) continue;
+          tufts.push({x,y:h,z,s:0.7+R()*0.8,r:R()*6.3});
+        }
+        const gm=new THREE.InstancedMesh(tuftGeo, new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:0.9 }), tufts.length);
+        const gp=['#6f9a34','#7fa83a','#5f8a2e','#9aa84a','#86a63c'];
+        tufts.forEach((t,k)=>{ dummy.position.set(t.x,t.y,t.z); dummy.rotation.set(0,t.r,0); dummy.scale.set(t.s,t.s*(0.8+hash(k,3)*0.6),t.s); dummy.updateMatrix(); gm.setMatrixAt(k,dummy.matrix); c.set(gp[k%gp.length]).multiplyScalar(0.85+hash(k,1)*0.3); gm.setColorAt(k,c); });
+        gm.receiveShadow=true; gm.userData.dyn=true; scene.add(gm);
+        // lupinos y flores silvestres patagónicas en manchones de color
+        const fl=[]; const nF=lowPower?700:1700;
+        for(let k=0;k<nF*6 && fl.length<nF;k++){
+          const x=lerp(X0+6,X1-6,R()), z=lerp(-45,30,R()); const rel=z-roadZ(x);
+          if(Math.abs(rel)<1.8 || Math.abs(rel)>22) continue;
+          if(fbm(x*0.06+21,z*0.06-7,3)<0.56) continue;
+          if(Math.abs(x-riverX(z))<4.4 || bPos.some(b=>Math.hypot(b.p.x-x,b.p.z-z)<3.9)) continue;
+          const h=heightAt(x,z); if(h>7||h<-0.5) continue;
+          fl.push({x,y:h,z,s:0.7+R()*0.7,r:R()*6.3,c:Math.floor(vnoise(x*0.09,z*0.09)*5.99)});
+        }
+        const fg=new THREE.ConeGeometry(0.075,0.42,7,2); fg.translate(0,0.5,0); { const p=fg.attributes.position; for(let k=0;k<p.count;k++){ const y=p.getY(k); const f=1+Math.sin(y*38)*0.18; p.setX(k,p.getX(k)*f); p.setZ(k,p.getZ(k)*f); } fg.computeVertexNormals(); }
+        const stem=new THREE.CylinderGeometry(0.012,0.016,0.3,4); stem.translate(0,0.15,0);
+        const fm=new THREE.InstancedMesh(fg, new THREE.MeshStandardMaterial({ color:'#ffffff', roughness:0.6, emissive:'#1a0d24', emissiveIntensity:0.4 }), fl.length);
+        const sm=new THREE.InstancedMesh(stem, new THREE.MeshStandardMaterial({ color:'#4f7a2a', roughness:0.9 }), fl.length);
+        const fp=['#8b5cf6','#c06bd8','#e86aa6','#5b7cfa','#f4d03f','#f1f1f1'];
+        fl.forEach((t,k)=>{ dummy.position.set(t.x,t.y,t.z); dummy.rotation.set((hash(k,2)-0.5)*0.25,t.r,(hash(k,4)-0.5)*0.25); dummy.scale.setScalar(t.s); dummy.updateMatrix(); fm.setMatrixAt(k,dummy.matrix); sm.setMatrixAt(k,dummy.matrix); c.set(fp[(t.c+(hash(k,6)<0.2?1:0))%fp.length]).multiplyScalar(0.9+hash(k,8)*0.25); fm.setColorAt(k,c); });
+        fm.userData.dyn=true; sm.userData.dyn=true; fm.castShadow=false; scene.add(fm, sm);
+      }
       // rocas
       const rocks=[]; for(let k=0;k<(lowPower?90:200);k++){ const x=lerp(X0,X1,R()), z=lerp(Z0,Z1,R()); if(Math.abs(z-roadZ(x))<4.5||Math.abs(x-riverX(z))<3||bPos.some(b=>Math.hypot(b.p.x-x,b.p.z-z)<6)) continue; rocks.push({x,z,y:heightAt(x,z),s:0.25+R()*0.9,r:R()*6}); }
-      const rockGeo=new THREE.DodecahedronGeometry(0.6,0);
-      const rm=new THREE.InstancedMesh(rockGeo, new THREE.MeshStandardMaterial({ color:'#77736d', roughness:0.95, flatShading:true }), rocks.length);
+      const rockGeo=new THREE.SphereGeometry(0.6,14,10);
+      { const p=rockGeo.attributes.position, col=new Float32Array(p.count*3); for(let k=0;k<p.count;k++){ const x=p.getX(k),y=p.getY(k),z=p.getZ(k); const f=0.72+vnoise(x*2.6+4,z*2.6+y*2.2)*0.45; p.setXYZ(k,x*f,y*f,z*f); const moss=smooth(0.1,0.5,y); col[k*3]=lerp(0.62,0.42,moss); col[k*3+1]=lerp(0.6,0.58,moss); col[k*3+2]=lerp(0.57,0.3,moss); } rockGeo.setAttribute('color',new THREE.BufferAttribute(col,3)); rockGeo.computeVertexNormals(); }
+      const rm=new THREE.InstancedMesh(rockGeo, new THREE.MeshStandardMaterial({ color:'#c9c3b8', roughness:0.92, vertexColors:true }), rocks.length);
       rocks.forEach((t,k)=>{ dummy.position.set(t.x,t.y+0.15*t.s,t.z); dummy.rotation.set(t.r,t.r*1.7,0); dummy.scale.set(t.s,t.s*0.6,t.s*0.9); dummy.updateMatrix(); rm.setMatrixAt(k,dummy.matrix); });
       rm.castShadow=true; rm.receiveShadow=true; scene.add(rm);
     }
@@ -3411,15 +3563,17 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       const skin=new THREE.MeshStandardMaterial({ color:'#d1a184', roughness:0.6 });
       const hatM=new THREE.MeshStandardMaterial({ color:'#3a2f28', roughness:0.7 });
       const add=(geo,mat,x,y,z,rx,rz)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(x,y,z); if(rx) m.rotation.x=rx; if(rz) m.rotation.z=rz; m.castShadow=true; hero.add(m); return m; };
-      add(new THREE.CapsuleGeometry(0.11,0.55,4,8), dark, -0.13,0.4,0);
-      add(new THREE.CapsuleGeometry(0.11,0.55,4,8), dark, 0.13,0.4,0);
-      add(new THREE.CylinderGeometry(0.27,0.4,0.95,14), coat, 0,1.12,0);
-      add(new THREE.CylinderGeometry(0.29,0.29,0.08,14), dark, 0,1.1,0);
-      add(new THREE.CapsuleGeometry(0.09,0.5,4,8), coat, -0.36,1.2,0.08, 0.35, 0.18);
-      const arm=add(new THREE.CapsuleGeometry(0.09,0.5,4,8), coat, 0.33,1.32,0.24, -1.15, 0);
-      add(new THREE.SphereGeometry(0.2,16,12), skin, 0,1.82,0);
-      add(new THREE.CylinderGeometry(0.42,0.42,0.03,20), hatM, 0,1.97,0);
-      add(new THREE.CylinderGeometry(0.2,0.23,0.24,16), hatM, 0,2.09,0);
+      add(new THREE.CapsuleGeometry(0.11,0.55,6,14), dark, -0.13,0.4,0);
+      add(new THREE.CapsuleGeometry(0.11,0.55,6,14), dark, 0.13,0.4,0);
+      add(new THREE.CylinderGeometry(0.27,0.42,0.95,28), coat, 0,1.12,0);
+      add(new THREE.CylinderGeometry(0.29,0.3,0.08,28), dark, 0,1.1,0);
+      add(new THREE.CylinderGeometry(0.12,0.27,0.18,20), coat, 0,1.64,0);
+      add(new THREE.CapsuleGeometry(0.09,0.5,6,14), coat, -0.36,1.2,0.08, 0.35, 0.18);
+      const arm=add(new THREE.CapsuleGeometry(0.09,0.5,6,14), coat, 0.33,1.32,0.24, -1.15, 0);
+      add(new THREE.SphereGeometry(0.2,28,20), skin, 0,1.82,0);
+      add(new THREE.CylinderGeometry(0.42,0.42,0.03,36), hatM, 0,1.97,0);
+      add(new THREE.CylinderGeometry(0.2,0.23,0.24,28), hatM, 0,2.09,0);
+      add(new THREE.CylinderGeometry(0.235,0.235,0.05,28), new THREE.MeshStandardMaterial({ color:'#7a1f22', roughness:0.6 }), 0,2.0,0);
       add(new THREE.CylinderGeometry(0.065,0.065,0.36,10), M.metal, 0.33,1.38,0.6, Math.PI/2, 0);
       const lens=add(new THREE.CircleGeometry(0.06,12), M.lampOn, 0.33,1.38,0.785); lens.castShadow=false;
       const flash=new THREE.SpotLight('#fff2d6', 40, 26, 0.36, 0.55, 1.4); flash.position.set(0.33,1.38,0.8); hero.add(flash);
@@ -3443,6 +3597,16 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
 
     // ───────── unificar geometría estática (menos llamadas de dibujo = menos lag) ─────────
     hero.traverse(o=>{ o.userData.dyn=true; });
+
+    // ───────── polen y motas de luz flotando en el aire del atardecer ─────────
+    const motes = (()=>{
+      const n = lowPower?220:560, pos=new Float32Array(n*3);
+      for(let k=0;k<n;k++){ const x=lerp(X0+20,X1-20,R()); pos[k*3]=x; pos[k*3+1]=0.6+R()*5.5; pos[k*3+2]=roadZ(x)+lerp(-14,10,R()); }
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+      const tex=canvasTex(THREE, 32, 32, (c,w,h)=>{ const r=c.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,'rgba(255,240,200,1)'); r.addColorStop(0.4,'rgba(255,220,150,.45)'); r.addColorStop(1,'rgba(255,200,120,0)'); c.fillStyle=r; c.fillRect(0,0,w,h); });
+      const m=new THREE.Points(g, new THREE.PointsMaterial({ size:0.16, map:tex, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true, fog:false }));
+      m.frustumCulled=false; scene.add(m); return m;
+    })();
     (function mergeStatic(){
       scene.updateMatrixWorld(true);
       const buckets=new Map(), toRemove=[];
@@ -3635,6 +3799,8 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
       if(!reduced){
         beacons.forEach(b=>{ const s=1+((tAcc*0.8)%1)*3; b.pulse.scale.set(s,s,s); b.pulse.material.opacity=0.8*(1-((tAcc*0.8)%1)); b.beam.material.opacity=0.12+Math.sin(tAcc*2)*0.04; });
         if(dashTex) dashTex.offset.y = -tAcc*1.6;
+        if(waterNormal) waterNormal.offset.y = -tAcc*0.05;
+        motes.position.set(Math.sin(tAcc*0.12)*1.2, Math.sin(tAcc*0.5)*0.25, Math.cos(tAcc*0.09)*0.8);
         hero.position.y = 0.08 + Math.abs(Math.sin(tAcc*2.2))*0.04;
         const on = Math.floor(tAcc*3)%2===0;
         if(sirens.length){ sirens[0].emissiveIntensity = on?4:0.2; sirens[1].emissiveIntensity = on?0.2:4; }
@@ -4363,6 +4529,11 @@ window.MCF_CAPACITACIONES = MCF_CAPACITACIONES;
   function apply(){ raf=0; if(!ev) return; items.forEach(function(el){ var r=el.getBoundingClientRect(); var dx=(ev.clientX-(r.left+r.width/2))/r.width, dy=(ev.clientY-(r.top+r.height/2))/r.height; dx=Math.max(-1.5,Math.min(1.5,dx)); dy=Math.max(-1.5,Math.min(1.5,dy)); el.style.setProperty('--ry',(dx*16).toFixed(1)+'deg'); el.style.setProperty('--rx',(-dy*14).toFixed(1)+'deg'); el.style.setProperty('--shine',(60-dx*40).toFixed(0)+'%'); }); }
   window.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; ev=e; if(!raf) raf=requestAnimationFrame(apply); },{passive:true});
   document.addEventListener('pointerleave',function(){ items.forEach(function(el){ el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.style.removeProperty('--shine'); }); });
+})();
+// El botón "volver arriba" se oculta mientras el mapa está en pantalla (no tapa sus controles)
+(function(){
+  var m=document.getElementById('rutaMapa'); if(!m||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es){ document.body.classList.toggle('map-in-view', es[0].isIntersecting); },{threshold:0.25}).observe(m);
 })();
 // Cinta de avisos: pausa accesible (WCAG 2.2.2)
 (function(){
